@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Support Guide — A Simple Reference for IT Support Work</title>
+<meta name="description" content="A simple, plain-English reference for IT support work: fixing computers, networking, operating systems, looking after systems, helping people, and interview prep. With quizzes, flashcards and cheat sheets.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">A plain-English reference for IT support work</p>
+    <h1>IT Support Guide</h1>
+    <p class="tagline">Look it up. Understand it. Fix it. Help the person in front of you.</p>
+    <nav class="main-nav" aria-label="Main sections">
+      <a href="#topics">Topics</a>
+      <a href="#cheatsheets">Cheat Sheets</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#flashcards">Flashcards</a>
+      <a href="#troubleshoot">Troubleshooting</a>
+      <a href="#interview">Interview Prep</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="load-error" class="load-error" hidden>
+    <strong>The guide content could not be loaded.</strong>
+    If you opened this file straight from your computer (file://), your browser blocks loading the data file.
+    Please run a small local server instead, for example: <code>python3 -m http.server</code> in this folder,
+    then open <code>http://localhost:8000</code>. When the site is hosted online this message will not appear.
+  </div>
+
+  <!-- HERO: what the job is -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <h2 id="hero-heading">What does an IT Support Representative do?</h2>
+    <p class="lead">You are the first person people turn to when technology stops working. Your job is to listen, find the cause, fix it, and write down what you did, so the next person does not start from zero.</p>
+    <div class="day-grid">
+      <div class="day-card"><span class="day-icon" aria-hidden="true">&#128100;</span><h3>Help people</h3><p>Answer calls, chats and emails from users. Listen first. Stay calm and kind, even when the user is stressed.</p></div>
+      <div class="day-card"><span class="day-icon" aria-hidden="true">&#128295;</span><h3>Fix problems</h3><p>Work step by step: check the simple things first, reproduce the problem, find the cause, fix it, then test it with the user.</p></div>
+      <div class="day-card"><span class="day-icon" aria-hidden="true">&#128196;</span><h3>Keep tickets</h3><p>Write down every problem, what you tried, and how it was fixed. Good notes save the next person hours of work.</p></div>
+      <div class="day-card"><span class="day-icon" aria-hidden="true">&#128187;</span><h3>Set things up</h3><p>Set up computers, accounts and passwords. Install software. Connect printers, Wi-Fi and the network.</p></div>
+      <div class="day-card"><span class="day-icon" aria-hidden="true">&#128272;</span><h3>Keep things safe</h3><p>Follow the rules: strong passwords, updates, backups, and never look at private information you have no business seeing.</p></div>
+      <div class="day-card"><span class="day-icon" aria-hidden="true">&#129302;</span><h3>Keep learning</h3><p>Every ticket teaches you something. Read the logs, ask senior colleagues, and add what you learn to the team's notes.</p></div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section class="progress-section" aria-labelledby="progress-heading">
+    <h2 id="progress-heading">Your progress</h2>
+    <p>Tick off each part as you read it. Your progress is saved on this device only.</p>
+    <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="progress-text" id="progress-text">0 of 0 parts done</p>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section" aria-labelledby="search-heading">
+    <h2 id="search-heading">Search the whole guide</h2>
+    <label class="visually-hidden" for="search-input">Search topics, terms and questions</label>
+    <input type="search" id="search-input" placeholder="Try: DNS, RAM, password, Wi-Fi, backup&hellip;" autocomplete="off">
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+  </section>
+
+  <!-- TOPICS -->
+  <section id="topics" aria-labelledby="topics-heading">
+    <h2 id="topics-heading">Topics</h2>
+    <p>Pick a topic to open it. Each one has a short summary, the key ideas in plain English, the words you need to know, and real examples from the job.</p>
+    <div id="topic-cards" class="topic-cards"></div>
+    <div id="topic-detail" class="topic-detail" hidden></div>
+  </section>
+
+  <!-- CHEAT SHEETS -->
+  <section id="cheatsheets" aria-labelledby="cheatsheets-heading">
+    <h2 id="cheatsheets-heading">Quick Reference &amp; Cheat Sheets</h2>
+    <p>Fast answers for the things you look up most. Tap a heading to open or close it.</p>
+
+    <details class="cheat" open>
+      <summary>Network layers: OSI (7 layers) vs TCP/IP (5 layers)</summary>
+      <p>Data travels down the layers on one computer, across the network, then back up the layers on the other computer. Each layer wraps the data from the layer above it, like an envelope inside a bigger envelope.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>OSI layer</th><th>What it does (plain English)</th><th>TCP/IP layer</th><th>What travels here</th></tr></thead>
+        <tbody>
+          <tr><td>7 &mdash; Application</td><td>Where you use apps: web, email, file sharing</td><td>Application</td><td>Messages</td></tr>
+          <tr><td>6 &mdash; Presentation</td><td>Makes data readable; encryption happens here</td><td>Application</td><td>Messages</td></tr>
+          <tr><td>5 &mdash; Session</td><td>Keeps the connection open between apps</td><td>Application</td><td>Messages</td></tr>
+          <tr><td>4 &mdash; Transport</td><td>TCP and UDP; makes sure data gets there</td><td>Transport</td><td>Segments (ports)</td></tr>
+          <tr><td>3 &mdash; Network</td><td>Chooses the path between networks</td><td>Network</td><td>Datagrams (IP address)</td></tr>
+          <tr><td>2 &mdash; Data Link</td><td>Moves data across one link; uses MAC addresses</td><td>Data Link</td><td>Frames (MAC address)</td></tr>
+          <tr><td>1 &mdash; Physical</td><td>Cables, plugs, radio waves and bits</td><td>Physical</td><td>Bits</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Remember it:</strong> All People Seem To Need Data Processing (top to bottom).</p>
+    </details>
+
+    <details class="cheat">
+      <summary>Common Windows commands (PowerShell / Command Prompt)</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>pwd</code></td><td>Show the folder you are in now</td></tr>
+          <tr><td><code>cd FolderName</code></td><td>Move into a folder (<code>cd ..</code> goes up one level)</td></tr>
+          <tr><td><code>ls</code> (alias for <code>Get-ChildItem</code>)</td><td>List files and folders (<code>ls -Force</code> also shows hidden ones)</td></tr>
+          <tr><td><code>mkdir Name</code></td><td>Make a new folder</td></tr>
+          <tr><td><code>cp file.txt C:\Users\you\Desktop\</code></td><td>Copy a file (<code>cp *.jpeg Desktop</code> copies all JPEGs)</td></tr>
+          <tr><td><code>mv old.txt new.txt</code></td><td>Move or rename a file</td></tr>
+          <tr><td><code>rm file.txt</code></td><td>Delete a file permanently &mdash; no Recycle Bin!</td></tr>
+          <tr><td><code>cat file.txt</code></td><td>Show the contents of a file</td></tr>
+          <tr><td><code>more file.txt</code></td><td>Show a long file one page at a time (space = next page, q = quit)</td></tr>
+          <tr><td><code>Select-String word file.txt</code> (or <code>sls</code>)</td><td>Find a word inside a file</td></tr>
+          <tr><td><code>Get-LocalUser</code> / <code>Get-LocalGroup</code></td><td>List users / groups on the computer</td></tr>
+          <tr><td><code>net user cindy *</code></td><td>Change a password (the * asks you to type it safely)</td></tr>
+          <tr><td><code>tasklist</code> / <code>taskkill /PID 1234</code></td><td>List running processes / stop one by its process ID</td></tr>
+          <tr><td><code>icacls C:\Users\cindy\Desktop\</code></td><td>Show who has permission to a file or folder</td></tr>
+          <tr><td><code>Test-NetConnection google.com -Port 443</code></td><td>Test if a port on a computer is reachable</td></tr>
+          <tr><td><code>echo hello &gt; file.txt</code></td><td>Write text to a file (&gt; overwrites, &gt;&gt; adds to the end)</td></tr>
+          <tr><td><code>Get-Help ls -Full</code></td><td>Show help and examples for a command</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="cheat">
+      <summary>Common Linux commands (Bash)</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>pwd</code></td><td>Show the folder you are in now</td></tr>
+          <tr><td><code>cd /home/cindy/Documents</code></td><td>Move into a folder (<code>cd ~</code> goes home, <code>cd ..</code> goes up)</td></tr>
+          <tr><td><code>ls -la</code></td><td>List files in detail, including hidden ones</td></tr>
+          <tr><td><code>mkdir Name</code></td><td>Make a new folder</td></tr>
+          <tr><td><code>cp file.txt ~/Desktop</code></td><td>Copy a file (<code>cp -r Folder ~/Desktop</code> copies a whole folder)</td></tr>
+          <tr><td><code>mv old.txt new.txt</code></td><td>Move or rename a file</td></tr>
+          <tr><td><code>rm file.txt</code> / <code>rm -r Folder</code></td><td>Delete a file / folder permanently &mdash; no Recycle Bin!</td></tr>
+          <tr><td><code>cat file.txt</code></td><td>Show the contents of a file</td></tr>
+          <tr><td><code>less file.txt</code></td><td>Show a long file one page at a time (q = quit, /word = search)</td></tr>
+          <tr><td><code>head</code> / <code>tail</code></td><td>Show the first / last 10 lines of a file</td></tr>
+          <tr><td><code>grep word file.txt</code></td><td>Find a word inside a file</td></tr>
+          <tr><td><code>sudo apt install gimp</code></td><td>Install a program (Ubuntu)</td></tr>
+          <tr><td><code>sudo apt remove gimp</code></td><td>Remove a program</td></tr>
+          <tr><td><code>sudo apt update</code></td><td>Refresh the list of available software</td></tr>
+          <tr><td><code>chmod 755 myfile</code></td><td>Change file permissions (r=4, w=2, x=1)</td></tr>
+          <tr><td><code>passwd</code></td><td>Change your password</td></tr>
+          <tr><td><code>ps -ef | grep Chrome</code></td><td>Find a running process</td></tr>
+          <tr><td><code>top</code></td><td>Show live CPU and memory use</td></tr>
+          <tr><td><code>kill 1234</code> / <code>kill -KILL 1234</code></td><td>Stop a process by its ID (KILL is the last resort)</td></tr>
+          <tr><td><code>uname -r</code></td><td>Show the kernel version</td></tr>
+          <tr><td><code>sudo parted -l</code></td><td>Show the disks connected to the computer</td></tr>
+          <tr><td><code>ssh user@computer</code></td><td>Connect to another computer securely</td></tr>
+          <tr><td><code>ping google.com</code></td><td>Ask a computer, are you there?</td></tr>
+          <tr><td><code>traceroute google.com</code></td><td>Show every hop to a destination</td></tr>
+          <tr><td><code>ls -la /etc | grep bluetooth</code></td><td>Pipe: send one command's output into another</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+
+    <details class="cheat">
+      <summary>Networking basics: IP, DNS, DHCP, ports</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Thing</th><th>Plain English</th><th>Remember</th></tr></thead>
+        <tbody>
+          <tr><td>IPv4 address</td><td>A computer's address on a network: four numbers 0&ndash;255, like 192.168.1.10</td><td>32 bits; 4 bytes</td></tr>
+          <tr><td>IPv6 address</td><td>The newer, much bigger address system</td><td>128 bits; written in hex, like 2001:db8::ff00:12:3456</td></tr>
+          <tr><td>Subnet mask</td><td>Tells the computer which part of an IP is the network and which part is the device</td><td>/24 means 255.255.255.0</td></tr>
+          <tr><td>Private ranges</td><td>Addresses for inside a company only, not on the public internet</td><td>10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</td></tr>
+          <tr><td>DNS</td><td>Turns names into IP addresses, like a phone book</td><td>Check with <code>nslookup</code></td></tr>
+          <tr><td>DHCP</td><td>Gives computers their network settings automatically</td><td>DORA: Discover, Offer, Request, Acknowledge</td></tr>
+          <tr><td>NAT</td><td>Lets many private computers share one public IP address</td><td>Also hides their real addresses</td></tr>
+          <tr><td>Loopback</td><td>An address that points back to your own computer</td><td>127.0.0.1 (IPv4), ::1 (IPv6)</td></tr>
+        </tbody>
+      </table></div>
+      <p><strong>Well-known ports:</strong> HTTP 80 &middot; HTTPS 443 &middot; DNS 53 &middot; FTP 21 &middot; SSH 22 &middot; SMTP 25 &middot; POP3 110 &middot; IMAP 143 &middot; DHCP server 67, client 68. Ports 0&ndash;1023 are system ports, 1024&ndash;49151 are registered, 49152&ndash;65535 are temporary (ephemeral) ports for outgoing connections.</p>
+      <p><strong>Wi-Fi tip:</strong> on the 2.4&nbsp;GHz band, channels 1, 6 and 11 do not overlap. WEP is old and easy to break; WPA2 is common, WPA3 is newer.</p>
+    </details>
+
+    <details class="cheat">
+      <summary>Hardware lifecycle: the four stages</summary>
+      <ol class="steps">
+        <li><strong>Procurement</strong> &mdash; Buy or reuse hardware for an employee.</li>
+        <li><strong>Deployment</strong> &mdash; Set it up so the employee can do their job.</li>
+        <li><strong>Maintenance</strong> &mdash; Update software and fix problems as they come up.</li>
+        <li><strong>Retirement</strong> &mdash; Remove it properly when it is no longer usable or needed.</li>
+      </ol>
+      <p>Before you hand out or retire a machine, ask: when was it built? When was it first used? Who used it before? What happens to it next?</p>
+    </details>
+
+    <details class="cheat">
+      <summary>Backups: which type does what?</summary>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Type</th><th>What it copies</th></tr></thead>
+        <tbody>
+          <tr><td>Full backup</td><td>Everything, every time</td></tr>
+          <tr><td>Differential backup</td><td>Only what changed since the last full backup</td></tr>
+          <tr><td>Incremental backup</td><td>Only what changed since the last backup of any kind (smallest, but you need every piece to restore)</td></tr>
+        </tbody>
+      </table></div>
+      <p>Keep backups in more than one place, including off-site. RAID combines disks, but <strong>RAID is not a backup</strong>: it will not bring back a deleted or corrupted file.</p>
+    </details>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" aria-labelledby="quiz-heading">
+    <h2 id="quiz-heading">Quiz &amp; Q&amp;A Generator</h2>
+    <p>Test yourself. Pick a topic, pick how many questions, and press Generate. You get instant feedback and a short explanation after each answer.</p>
+    <div class="quiz-setup">
+      <label for="quiz-topic">Topic</label>
+      <select id="quiz-topic"></select>
+      <label for="quiz-count">How many questions?</label>
+      <select id="quiz-count">
+        <option value="5">5 questions</option>
+        <option value="10" selected>10 questions</option>
+        <option value="15">15 questions</option>
+      </select>
+      <button id="quiz-generate" class="btn btn-primary" type="button">Generate quiz</button>
+    </div>
+    <div id="quiz-area" class="quiz-area" aria-live="polite"></div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section id="flashcards" aria-labelledby="flashcards-heading">
+    <h2 id="flashcards-heading">Flashcards</h2>
+    <p>Tap a card to flip it and see the plain-English meaning. Use Shuffle for a fresh order.</p>
+    <div class="flash-controls">
+      <label for="flash-topic">Topic</label>
+      <select id="flash-topic"></select>
+      <button id="flash-shuffle" class="btn" type="button">Shuffle</button>
+      <button id="flash-prev" class="btn" type="button">&larr; Previous</button>
+      <button id="flash-next" class="btn" type="button">Next &rarr;</button>
+    </div>
+    <div class="flash-wrap">
+      <div id="flash-card" class="flash-card" tabindex="0" role="button" aria-label="Flashcard. Press Enter to flip.">
+        <div class="flash-inner" id="flash-inner">
+          <div class="flash-face flash-front"><span class="flash-label">Term</span><span id="flash-term"></span></div>
+          <div class="flash-face flash-back"><span class="flash-label">Plain English</span><span id="flash-definition"></span></div>
+        </div>
+      </div>
+    </div>
+    <p class="flash-count" id="flash-count"></p>
+  </section>
+
+  <!-- TROUBLESHOOTING -->
+  <section id="troubleshoot" aria-labelledby="troubleshoot-heading">
+    <h2 id="troubleshoot-heading">Troubleshooting Guide</h2>
+    <p>Use the same steps every time. Slow is smooth, and smooth is fast.</p>
+    <ol class="flow">
+      <li><strong>1. Listen &amp; identify</strong> &mdash; Let the user finish. What were they trying to do? What happened instead? When did it start?</li>
+      <li><strong>2. Reproduce it</strong> &mdash; Try the same steps yourself, in a test environment, never on the live system.</li>
+      <li><strong>3. Check the simple things first</strong> &mdash; Power, cables, Wi-Fi, is it plugged in, is it turned on, is the service running?</li>
+      <li><strong>4. Isolate it</strong> &mdash; Is it one user or everyone? One computer or the whole network? One app or all apps?</li>
+      <li><strong>5. Research</strong> &mdash; Search the knowledge base. Read the logs (<code>/var/log/syslog</code> on Linux, Event Viewer on Windows).</li>
+      <li><strong>6. Fix it</strong> &mdash; Make one change at a time, so you know what worked. Keep a way to undo it.</li>
+      <li><strong>7. Test it</strong> &mdash; Retrace the same steps. Ask the user to try it themselves.</li>
+      <li><strong>8. Document it</strong> &mdash; Write the cause and the fix in the ticket. Future you will be grateful.</li>
+    </ol>
+    <div class="checklist">
+      <h3>Printable checklist</h3>
+      <label><input type="checkbox"> I listened and wrote down what the user said</label>
+      <label><input type="checkbox"> I reproduced the problem</label>
+      <label><input type="checkbox"> I checked the simple things (power, cables, Wi-Fi)</label>
+      <label><input type="checkbox"> I isolated it (one user / everyone? one machine / all?)</label>
+      <label><input type="checkbox"> I checked the knowledge base and the logs</label>
+      <label><input type="checkbox"> I made one change at a time</label>
+      <label><input type="checkbox"> I tested the fix with the user</label>
+      <label><input type="checkbox"> I wrote the cause and the fix in the ticket</label>
+      <button class="btn" type="button" onclick="window.print()">Print this page</button>
+    </div>
+  </section>
+
+  <!-- INTERVIEW PREP -->
+  <section id="interview" aria-labelledby="interview-heading">
+    <h2 id="interview-heading">Interview Prep</h2>
+    <p>Common IT support interview questions, with short model answers. Practise them out loud. Talk about what you have actually learned and done, and never invent jobs or experience you do not have.</p>
+    <div id="interview-list" class="interview-list"></div>
+  </section>
+
+  <!-- HOW TO UPDATE -->
+  <section class="update-note" aria-labelledby="update-heading">
+    <h2 id="update-heading">How to update this site</h2>
+    <p>All the guide content lives in one file: <code>data/topics.json</code>. To add a new topic, copy an existing topic entry in that file, change the title, summary, key ideas, terms and quiz questions, and save. The site will show it automatically &mdash; no other files need to change. To add a question to an interview topic, add it to that topic's interview questions. To fix a mistake, edit the same file.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>IT Support Guide</strong> &mdash; a simple reference for IT support work. Written in plain English, so anyone can look something up fast and understand it.</p>
+    <p class="fine">Tip: use the search box at the top to find any term in seconds. Your progress ticks are saved only on this device.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

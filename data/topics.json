@@ -1,0 +1,2287 @@
+{
+  "meta": {
+    "title": "IT Support Guide",
+    "subtitle": "A simple, plain-English reference for IT support work",
+    "lastUpdated": "2026-12-08"
+  },
+  "topics": [
+    {
+      "id": "fixing-computers",
+      "title": "Fixing Computers",
+      "icon": "💻",
+      "short": "Hardware, binary, CPU, RAM, storage, and starting up a computer.",
+      "summary": "This is the starting point. It explains how a computer really works, from the inside out. You learn how computers store information as 1s and 0s, what the main parts inside a computer do, and how a computer starts up. By the end, you can explain a computer problem in simple words, which is exactly what an IT support person does every day.",
+      "topics": [
+        {
+          "title": "Binary: how computers count",
+          "description": "Computers only understand two values: 1 (on) and 0 (off). A single 1 or 0 is called a bit. Eight bits make one byte, and one byte can store one character, like the letter A. A byte can hold 256 different values, from 0 to 255. Everything on a computer, photos, music, documents, is stored as long strings of 1s and 0s."
+        },
+        {
+          "title": "Character encoding: ASCII and UTF-8",
+          "description": "Character encoding is the system that turns binary numbers into letters we can read. ASCII was an early system for English letters, digits and punctuation. UTF-8 is the newer standard. It can store a character in more than one byte, so it works for many languages, not just English."
+        },
+        {
+          "title": "Hardware: CPU, RAM and storage",
+          "description": "The CPU is the brain of the computer. It does the calculations and runs instructions. RAM is short-term memory: fast, but it is cleared when the computer turns off. The hard drive is long-term storage, where files, photos and programs live. An HDD uses a spinning disk, while an SSD uses chips and is faster. The motherboard connects all the parts together, and the power supply turns electricity from the wall into power the computer can use."
+        },
+        {
+          "title": "BIOS, UEFI and starting up a computer",
+          "description": "When you turn a computer on, small software called BIOS (or the newer UEFI) wakes up the hardware and starts the operating system. It runs a quick self-test called POST, which checks that the hardware is working. Beep sounds during startup are POST telling you something may be wrong. Drivers are small programs that help the operating system understand devices like keyboards and printers."
+        },
+        {
+          "title": "Networking basics",
+          "description": "A network is a group of connected computers. The internet is the huge worldwide network of networks. Servers store websites and provide content. Clients, like your phone or laptop, request that content. An IP address identifies a computer on a network, and a MAC address is the permanent address built into a device. Data travels in small pieces called packets. A router sends traffic between networks, a switch sends it to the right device on one network, and a hub sends it to everyone."
+        },
+        {
+          "title": "Software and installing programs",
+          "description": "Software is the set of instructions that tells hardware what to do. Application software does a specific job, like a text editor. System software keeps the computer running, like the OS. Firmware is software stored permanently on a part, like the BIOS. On Ubuntu Linux you install software with a command like sudo apt install, and remove it with sudo apt remove."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Bit",
+          "definition": "The smallest piece of computer data. A single 1 or 0."
+        },
+        {
+          "term": "Byte",
+          "definition": "Eight bits together. One byte can store one character, like the letter A."
+        },
+        {
+          "term": "Binary",
+          "definition": "The number system computers use, with only two digits: 1 and 0."
+        },
+        {
+          "term": "ASCII",
+          "definition": "An early coding system that turns binary numbers into English letters, digits and punctuation."
+        },
+        {
+          "term": "UTF-8",
+          "definition": "The modern character system that can store letters from many languages, using one or more bytes per character."
+        },
+        {
+          "term": "CPU",
+          "definition": "Central Processing Unit. The brain of the computer. It does the calculations and runs instructions."
+        },
+        {
+          "term": "RAM",
+          "definition": "Random Access Memory. Short-term memory. Fast, but everything in it is lost when the computer turns off."
+        },
+        {
+          "term": "ROM",
+          "definition": "Read Only Memory. A chip that keeps its data even when the power is off. The BIOS lives here."
+        },
+        {
+          "term": "HDD",
+          "definition": "Hard Disk Drive. Storage that uses a spinning disk to read and write data. Cheaper, but slower and easier to damage."
+        },
+        {
+          "term": "SSD",
+          "definition": "Solid State Drive. Storage that uses chips instead of moving parts. Faster and tougher than an HDD, but costs more."
+        },
+        {
+          "term": "Motherboard",
+          "definition": "The main circuit board that connects all the parts of a computer together."
+        },
+        {
+          "term": "BIOS",
+          "definition": "Basic Input Output Services. Software that starts the computer and gets the operating system running."
+        },
+        {
+          "term": "UEFI",
+          "definition": "The modern replacement for BIOS. It does the same job, starting the computer, but works better with newer hardware."
+        },
+        {
+          "term": "POST",
+          "definition": "Power On Self Test. The quick check a computer runs when it starts, to make sure the hardware works. Beeps can mean a problem."
+        },
+        {
+          "term": "Driver",
+          "definition": "A small program that helps the operating system understand and use a device, like a printer or keyboard."
+        },
+        {
+          "term": "Operating system (OS)",
+          "definition": "The software that manages the computer's resources and lets you use it. Examples: Windows, Mac, Linux."
+        },
+        {
+          "term": "Kernel",
+          "definition": "The core of the operating system. It talks directly to the hardware and manages programs, memory and files."
+        },
+        {
+          "term": "Program",
+          "definition": "An application you can run, like a web browser or a text editor."
+        },
+        {
+          "term": "Process",
+          "definition": "A program that is actually running right now."
+        },
+        {
+          "term": "IP address",
+          "definition": "A number that identifies a computer on a network, like a home address for a device."
+        },
+        {
+          "term": "MAC address",
+          "definition": "A permanent address built into a device's network hardware. It usually does not change."
+        },
+        {
+          "term": "Packet",
+          "definition": "A small piece of data sent across a network. Big messages are split into many packets."
+        },
+        {
+          "term": "Router",
+          "definition": "A device that sends network traffic between different networks, for example between your home network and the internet."
+        },
+        {
+          "term": "Switch",
+          "definition": "A device that sends network traffic to the right computer on one local network, like a mailroom."
+        },
+        {
+          "term": "Hub",
+          "definition": "An older device that sends network traffic to every computer on the network, like a memo sent to everyone."
+        },
+        {
+          "term": "DNS",
+          "definition": "Domain Name System. The internet's directory. It turns website names like google.com into IP addresses."
+        },
+        {
+          "term": "TCP/IP",
+          "definition": "The two main rules of the internet. IP delivers packets to the right computer, TCP makes sure the data arrives correctly."
+        },
+        {
+          "term": "VPN",
+          "definition": "Virtual Private Network. A secure connection that lets you use a private work network over the internet."
+        },
+        {
+          "term": "SSH",
+          "definition": "Secure Shell. A secure way to connect to and control another computer over a network. Common on Linux."
+        },
+        {
+          "term": "RDP",
+          "definition": "Remote Desktop Protocol. Microsoft's way for Windows computers to connect to and control each other."
+        }
+      ],
+      "onTheJob": [
+        "A user says their computer is slow. Check the simple things first: how much RAM is in use, how many programs are running, and whether the hard drive is nearly full. A slow machine is often short on a hardware resource.",
+        "A user cannot print. Check the cable or Wi-Fi, check the printer has power and paper, then check the driver. A missing or old driver is a common cause.",
+        "A new computer will not start. Listen for POST beeps, check the power cable and the power supply, and check that the RAM is pushed in fully until it clicks.",
+        "A user asks why their file will not open. Check the file extension, the part of the file name that tells the computer what type of file it is, and whether the right program is installed.",
+        "A user works from home and cannot reach the office network. Check their VPN connection first, then their internet connection."
+      ],
+      "quiz": [
+        {
+          "q": "What is a bit?",
+          "options": [
+            "A small file on a hard drive",
+            "A single 1 or 0, the smallest piece of computer data",
+            "A type of computer virus",
+            "Eight characters of text"
+          ],
+          "answer": 1,
+          "explanation": "A bit is one binary digit: a 1 or a 0. It is the smallest unit of data a computer uses."
+        },
+        {
+          "q": "How many bits are in one byte, and how many values can a byte hold?",
+          "options": [
+            "4 bits, 16 values",
+            "8 bits, 256 values",
+            "10 bits, 100 values",
+            "16 bits, 65,536 values"
+          ],
+          "answer": 1,
+          "explanation": "One byte is 8 bits. With 8 bits you can make 256 different values, from 0 to 255."
+        },
+        {
+          "q": "What does the CPU do?",
+          "options": [
+            "It stores all your files",
+            "It connects the computer to Wi-Fi",
+            "It does the calculations and runs the computer's instructions",
+            "It supplies power to the computer"
+          ],
+          "answer": 2,
+          "explanation": "The CPU is the brain of the computer. It processes data and runs the instructions of every program."
+        },
+        {
+          "q": "What is the main difference between RAM and a hard drive?",
+          "options": [
+            "RAM is long-term storage and the hard drive is short-term",
+            "RAM is fast short-term memory that clears when the power is off; the hard drive keeps files long-term",
+            "There is no difference",
+            "RAM only works on laptops"
+          ],
+          "answer": 1,
+          "explanation": "RAM is short-term memory for data you are using right now, and it is cleared when the computer turns off. The hard drive keeps your files permanently."
+        },
+        {
+          "q": "What is the difference between an HDD and an SSD?",
+          "options": [
+            "An HDD uses a spinning disk, an SSD uses chips and is faster",
+            "An SSD uses a spinning disk, an HDD uses chips",
+            "They are the same thing",
+            "An HDD is only for servers"
+          ],
+          "answer": 0,
+          "explanation": "An HDD reads and writes with a spinning disk and a moving arm. An SSD stores data on chips, so it is faster and has no moving parts to break."
+        },
+        {
+          "q": "What does BIOS (or UEFI) do when you turn on a computer?",
+          "options": [
+            "It opens your web browser",
+            "It starts the hardware and loads the operating system",
+            "It backs up your files",
+            "It connects to Wi-Fi"
+          ],
+          "answer": 1,
+          "explanation": "BIOS or UEFI is the first software that runs. It wakes up the hardware, runs a quick self-test (POST), and starts the operating system."
+        },
+        {
+          "q": "What is a driver?",
+          "options": [
+            "A person who delivers computers",
+            "A program that helps the operating system understand a device like a printer",
+            "A cable that connects the monitor",
+            "A type of hard drive"
+          ],
+          "answer": 1,
+          "explanation": "Drivers contain the instructions the computer needs to use external devices. Without the right driver, a device may not work."
+        },
+        {
+          "q": "A user says their computer is very slow. What is the most likely cause, according to the notes?",
+          "options": [
+            "The screen is too bright",
+            "Some hardware resource is running short, like RAM or disk space",
+            "The keyboard is old",
+            "The computer needs a new mouse"
+          ],
+          "answer": 1,
+          "explanation": "When a machine is slow, it is usually a hardware resource problem: not enough free RAM, a nearly full disk, or too many programs running at once."
+        },
+        {
+          "q": "What is the difference between a router, a switch and a hub?",
+          "options": [
+            "They are all the same",
+            "A router connects networks, a switch sends data to the right device on one network, a hub sends it to everyone",
+            "A hub is the fastest of the three",
+            "A switch connects networks to the internet"
+          ],
+          "answer": 1,
+          "explanation": "Think of a switch as a mailroom that delivers to the right person, a hub as a memo sent to everyone, and a router as the post office that moves mail between towns."
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "icon": "🌐",
+      "short": "How computers talk: IP, DNS, DHCP, cables, Wi-Fi, and the network layers in plain English.",
+      "summary": "This explains how computers talk to each other. You learn the layers that data travels through, from the cable in the wall up to the website on your screen. You learn how addresses work, how a computer gets its address automatically, how names like google.com turn into numbers, and how to test whether a network connection is working. Networking problems are some of the most common tickets in IT support, so this is knowledge you will use every day.",
+      "topics": [
+        {
+          "title": "The OSI model: 7 layers",
+          "description": "The OSI model is a map of how network communication works, split into 7 layers. From top to bottom: Application (where you use apps), Presentation (making data readable, encryption happens here), Session (keeping connections open), Transport (TCP and UDP), Network (choosing the path), Data Link (framing data for one link), Physical (cables, signals and bits). A handy way to remember them from top to bottom: All People Seem To Need Data Processing."
+        },
+        {
+          "title": "The TCP/IP model: 5 layers",
+          "description": "The TCP/IP model is the simpler, real-world version with 5 layers: Application, Transport, Network (also called Internet), Data Link, and Physical. Each layer wraps the data from the layer above it, like putting a letter in an envelope, then putting that envelope in a bigger envelope. This wrapping is called encapsulation. At each layer the data has a name: messages at the Application layer, segments at Transport, datagrams (packets) at Network, frames at Data Link, and bits at Physical."
+        },
+        {
+          "title": "Cables and the physical layer",
+          "description": "The physical layer is about the real things that carry bits: cables, plugs and signals. Copper cables like Cat5e and Cat6 send data as changes in voltage. Fibre optic cables send data as pulses of light through thin glass tubes: faster and able to travel further, but more fragile and expensive. A standard network plug is called RJ45. Twisted-pair cables twist their wires together to protect against interference, called crosstalk."
+        },
+        {
+          "title": "Ethernet, MAC addresses and the data link layer",
+          "description": "Ethernet is the standard that lets devices on one local network talk to each other. Every network device has a MAC address, a unique 48-bit number, usually written as six pairs of characters like 00:60:2F:3A:07:BC. The first half identifies the manufacturer, the second half identifies the device. A switch reads MAC addresses and sends data only to the right device. A broadcast goes to every device on the network, using the address FF:FF:FF:FF:FF:FF."
+        },
+        {
+          "title": "IP addresses, subnetting and the network layer",
+          "description": "An IPv4 address is 32 bits long, written as four numbers from 0 to 255 separated by dots, like 192.168.1.10. Part of the address identifies the network, part identifies the device. A subnet mask tells the computer which part is which. Subnetting splits a large network into smaller ones, which cuts down congestion and saves addresses. IPv6 is the newer version with 128-bit addresses, written in hexadecimal groups separated by colons. Routers forward packets between networks using routing tables, and they lower the TTL (time to live) by one at each hop so a lost packet cannot travel forever."
+        },
+        {
+          "title": "ARP: finding the MAC address for an IP",
+          "description": "ARP, the Address Resolution Protocol, finds the MAC address that belongs to an IP address. Your computer keeps a small list called the ARP table, with IP addresses and their matching MAC addresses. The entries expire after a short time so changes on the network are picked up."
+        },
+        {
+          "title": "TCP, UDP and ports",
+          "description": "TCP is reliable: it sets up a connection with a three-way handshake (SYN, SYN-ACK, ACK), checks that data arrives, and resends anything that is lost. UDP is faster but does not check: it just sends the data, which is fine for video streaming. A port is a 16-bit number that directs traffic to the right service on a computer. Well-known ports include HTTP 80, HTTPS 443, DNS 53, FTP 21, SMTP 25, and DHCP 67/68. Ports 0 to 1023 are system ports, 1024 to 49151 are registered ports, and 49152 to 65535 are ephemeral ports used for short outgoing connections."
+        },
+        {
+          "title": "DNS: the internet's phone book",
+          "description": "DNS turns names into IP addresses. When you type a website name, your computer asks a DNS server, which may ask a root server, then a top-level domain server (.com, .org), then the authoritative server for that domain. The answer is kept in a cache for a while, controlled by a value called TTL (time to live). Common DNS records: A records point a name to an IPv4 address, AAAA records to an IPv6 address, CNAME records point one name to another name, and MX records point to the mail server."
+        },
+        {
+          "title": "DHCP: automatic network setup",
+          "description": "DHCP gives a computer its network settings automatically when it joins a network: an IP address, a subnet mask, a gateway, and a DNS server. The process has four steps, remembered as DORA: Discover (the computer asks for an address), Offer (the server offers one), Request (the computer asks for that address), Acknowledge (the server confirms). The address is only rented for a limited time, called a lease. A static IP is set by hand, usually for servers."
+        },
+        {
+          "title": "NAT, VPNs and proxies",
+          "description": "NAT lets many computers on a private network share one public IP address, which also hides their real addresses and saves public addresses. A VPN builds an encrypted tunnel so a remote computer can act as if it is on the office network. A proxy sits between your computer and the internet and can filter, log, or speed up traffic. A reverse proxy sits in front of servers and spreads the work between them."
+        },
+        {
+          "title": "Wi-Fi and wireless networking",
+          "description": "Wi-Fi follows the 802.11 standards and uses radio waves, usually on the 2.4 GHz or 5 GHz bands. A wireless access point connects the wireless part of a network to the wired part. Channels are small slices of a band; on 2.4 GHz, channels 1, 6 and 11 do not overlap, so they are the best choices. For security, WEP is old and easy to break, WPA2 is common, and WPA3 is newer. MAC filtering only allows chosen devices to connect."
+        },
+        {
+          "title": "Testing a connection: ping, traceroute and more",
+          "description": "Ping sends an ICMP echo request that asks a device, are you there? If it answers, the connection works. Traceroute (tracert on Windows) shows every hop a packet takes to reach its destination, using the TTL field. Netcat (nc) on Linux and Test-NetConnection on Windows test whether a specific port is open. Nslookup checks what a name resolves to in DNS."
+        },
+        {
+          "title": "The cloud and IPv6",
+          "description": "Cloud computing means using computing resources over the internet instead of owning the hardware yourself. Virtualization lets one physical computer run many virtual computers, called guests, managed by software called a hypervisor. The three main cloud models are IaaS (rent the machines), PaaS (rent a platform to build on) and SaaS (use software in a browser). IPv6 is the newer, much bigger address system: 128-bit addresses, written as eight groups of hexadecimal numbers."
+        }
+      ],
+      "terms": [
+        {
+          "term": "OSI model",
+          "definition": "A 7-layer map of how network communication works: Application, Presentation, Session, Transport, Network, Data Link, Physical."
+        },
+        {
+          "term": "TCP/IP model",
+          "definition": "The real-world 5-layer model: Application, Transport, Network, Data Link, Physical."
+        },
+        {
+          "term": "Protocol",
+          "definition": "A set of agreed rules that computers follow so they can work together, like TCP or HTTP."
+        },
+        {
+          "term": "Encapsulation",
+          "definition": "Wrapping data at each network layer, like putting a letter in an envelope inside a bigger envelope."
+        },
+        {
+          "term": "Packet / Datagram",
+          "definition": "A piece of data travelling across a network. At the network layer it is called a datagram; in general talk, a packet."
+        },
+        {
+          "term": "Frame",
+          "definition": "A packet of data at the data link layer, with the sender and receiver MAC addresses attached."
+        },
+        {
+          "term": "Segment",
+          "definition": "A piece of data at the transport layer, with port numbers attached."
+        },
+        {
+          "term": "MAC address",
+          "definition": "A unique 48-bit address built into a network device, written as six pairs of characters like 00:60:2F:3A:07:BC."
+        },
+        {
+          "term": "IP address",
+          "definition": "A number that identifies a computer on a network. IPv4 looks like 192.168.1.10."
+        },
+        {
+          "term": "IPv4",
+          "definition": "The older internet address system: 32-bit addresses, four numbers from 0 to 255 separated by dots."
+        },
+        {
+          "term": "IPv6",
+          "definition": "The newer internet address system: 128-bit addresses, written as eight groups of hexadecimal numbers separated by colons."
+        },
+        {
+          "term": "Subnet mask",
+          "definition": "A number that tells a computer which part of an IP address is the network and which part is the device."
+        },
+        {
+          "term": "CIDR",
+          "definition": "A short way of writing a subnet mask, like /24, which means the first 24 bits are the network part."
+        },
+        {
+          "term": "DHCP",
+          "definition": "Dynamic Host Configuration Protocol. It gives a computer its IP address and network settings automatically."
+        },
+        {
+          "term": "DNS",
+          "definition": "Domain Name System. It turns website names into IP addresses, like the internet's phone book."
+        },
+        {
+          "term": "ARP",
+          "definition": "Address Resolution Protocol. It finds the MAC address that belongs to an IP address."
+        },
+        {
+          "term": "NAT",
+          "definition": "Network Address Translation. It lets many private computers share one public IP address."
+        },
+        {
+          "term": "Router",
+          "definition": "A device that forwards traffic between networks, using IP addresses and routing tables."
+        },
+        {
+          "term": "Switch",
+          "definition": "A device that connects computers on one network and sends data only to the right device, using MAC addresses."
+        },
+        {
+          "term": "Hub",
+          "definition": "An old, simple device that sends all traffic to every computer on the network."
+        },
+        {
+          "term": "TCP",
+          "definition": "Transmission Control Protocol. Reliable: it sets up a connection, checks data arrives, and resends what is lost."
+        },
+        {
+          "term": "UDP",
+          "definition": "User Datagram Protocol. Fast but not reliable: it sends data without checking it arrived. Good for streaming."
+        },
+        {
+          "term": "Port",
+          "definition": "A number that directs network traffic to the right service on a computer, for example 80 for web pages and 443 for secure web pages."
+        },
+        {
+          "term": "Three-way handshake",
+          "definition": "How TCP starts a connection: SYN, then SYN-ACK, then ACK."
+        },
+        {
+          "term": "Firewall",
+          "definition": "A device or program that blocks network traffic that does not meet its rules, to keep a network safe."
+        },
+        {
+          "term": "VLAN",
+          "definition": "Virtual Local Area Network. A way to have several separate logical networks on the same physical equipment."
+        },
+        {
+          "term": "Wi-Fi",
+          "definition": "Wireless networking using the 802.11 standards, usually on the 2.4 GHz or 5 GHz bands."
+        },
+        {
+          "term": "Ping",
+          "definition": "A tool that sends an ICMP echo request to ask a device, are you there? If it replies, the connection works."
+        },
+        {
+          "term": "Traceroute",
+          "definition": "A tool that shows every hop a packet takes to reach its destination. On Windows it is called tracert."
+        },
+        {
+          "term": "VPN",
+          "definition": "Virtual Private Network. An encrypted tunnel that lets a remote computer act as if it is on a private network."
+        },
+        {
+          "term": "Proxy",
+          "definition": "A server that sits between your computer and the internet, and can filter, log or speed up traffic."
+        },
+        {
+          "term": "Cloud computing",
+          "definition": "Using computing resources over the internet, like storage or servers, instead of owning the hardware yourself."
+        },
+        {
+          "term": "TTL",
+          "definition": "Time To Live. How many router hops a packet can make before it is thrown away, or how long a DNS answer can be kept in cache."
+        },
+        {
+          "term": "Bandwidth",
+          "definition": "How much data a connection can carry, usually measured in bits per second."
+        }
+      ],
+      "onTheJob": [
+        "A user says the internet is down. Ping a known site like google.com. If ping works, the connection is fine and the problem is probably the browser or the website. If ping fails, work down the layers: cable, Wi-Fi, IP address, gateway.",
+        "A user cannot open a website but other sites work. Try nslookup on the site name. If DNS cannot resolve it, try a public DNS server to check whether the problem is DNS.",
+        "A new computer cannot get online. Check whether it got an IP address from DHCP. If it has an address starting with 169.254, it did not get one: check the cable, the switch port, and the DHCP server.",
+        "A user keeps losing Wi-Fi. Check which channel the access point uses. On 2.4 GHz, channels 1, 6 and 11 do not overlap, so moving to one of them can fix interference.",
+        "A printer works for some people but not others. Check whether it is on the same subnet, whether its IP address changed, and whether the firewall is blocking its port."
+      ],
+      "quiz": [
+        {
+          "q": "How many layers does the OSI model have, and what is the top layer?",
+          "options": [
+            "5 layers, Physical",
+            "7 layers, Application",
+            "4 layers, Network",
+            "6 layers, Session"
+          ],
+          "answer": 1,
+          "explanation": "The OSI model has 7 layers. From top to bottom: Application, Presentation, Session, Transport, Network, Data Link, Physical."
+        },
+        {
+          "q": "In the TCP/IP 5-layer model, which layer uses IP addresses?",
+          "options": [
+            "Physical",
+            "Data Link",
+            "Network",
+            "Application"
+          ],
+          "answer": 2,
+          "explanation": "The Network layer uses IP addresses to deliver packets across networks. The Data Link layer uses MAC addresses instead."
+        },
+        {
+          "q": "What is the difference between TCP and UDP?",
+          "options": [
+            "TCP is fast and unreliable, UDP is slow and reliable",
+            "TCP sets up a connection and checks data arrives; UDP just sends data without checking",
+            "UDP only works on Wi-Fi",
+            "There is no difference"
+          ],
+          "answer": 1,
+          "explanation": "TCP is reliable: it handshakes, tracks data, and resends lost pieces. UDP skips all that, so it is faster but can lose data. Streaming often uses UDP."
+        },
+        {
+          "q": "What are the three steps of the TCP three-way handshake, in order?",
+          "options": [
+            "ACK, SYN, FIN",
+            "SYN, SYN-ACK, ACK",
+            "SYN, ACK, FIN",
+            "FIN, ACK, SYN"
+          ],
+          "answer": 1,
+          "explanation": "First SYN (I want to connect), then SYN-ACK (I agree, here is my number), then ACK (confirmed). That is the three-way handshake."
+        },
+        {
+          "q": "Which port does secure web traffic (HTTPS) normally use?",
+          "options": [
+            "Port 80",
+            "Port 21",
+            "Port 443",
+            "Port 25"
+          ],
+          "answer": 2,
+          "explanation": "HTTPS uses port 443. Plain HTTP uses port 80, FTP uses port 21, and SMTP (sending email) uses port 25."
+        },
+        {
+          "q": "What does DNS do?",
+          "options": [
+            "It gives computers an IP address automatically",
+            "It turns website names into IP addresses",
+            "It blocks bad network traffic",
+            "It encrypts your Wi-Fi"
+          ],
+          "answer": 1,
+          "explanation": "DNS is the internet's phone book. You type a name like google.com, and DNS finds the IP address behind it."
+        },
+        {
+          "q": "What are the four steps of DHCP, remembered as DORA?",
+          "options": [
+            "Download, Open, Run, Accept",
+            "Discover, Offer, Request, Acknowledge",
+            "Dial, Open, Route, Answer",
+            "Detect, Offer, Reply, Approve"
+          ],
+          "answer": 1,
+          "explanation": "Discover: the computer asks for an address. Offer: the server offers one. Request: the computer asks for it. Acknowledge: the server confirms."
+        },
+        {
+          "q": "What is a MAC address?",
+          "options": [
+            "A password for Wi-Fi",
+            "A permanent, unique address built into a network device",
+            "A type of IP address that changes daily",
+            "The address of a website"
+          ],
+          "answer": 1,
+          "explanation": "A MAC address is a 48-bit number built into the device's network hardware. The first half identifies the manufacturer, the second half the device."
+        },
+        {
+          "q": "On the 2.4 GHz Wi-Fi band, which channels do not overlap?",
+          "options": [
+            "1, 2 and 3",
+            "1, 6 and 11",
+            "2, 5 and 9",
+            "All channels overlap"
+          ],
+          "answer": 1,
+          "explanation": "On 2.4 GHz, channels 1, 6 and 11 are the only three that do not overlap, so they are the best choices to avoid interference."
+        },
+        {
+          "q": "You ping a website and get no reply, but other websites work. What should you check next?",
+          "options": [
+            "Replace the network cable immediately",
+            "Use traceroute to see where the connection stops, and check DNS with nslookup",
+            "Restart the whole server",
+            "Change the user's password"
+          ],
+          "answer": 1,
+          "explanation": "If other sites work, your connection is probably fine. Traceroute shows where packets stop, and nslookup checks whether the name resolves to an address."
+        }
+      ]
+    },
+    {
+      "id": "operating-systems",
+      "title": "Operating Systems",
+      "icon": "🖥️",
+      "short": "Windows and Linux: files, commands, permissions, users, and processes.",
+      "summary": "This teaches you to work like a power user, using the command line instead of only clicking buttons. You learn to move around files and folders, copy and search files, manage users and permissions, install software, watch running processes, read logs, and connect to other computers. These are the everyday tools of an IT support specialist on both Windows and Linux.",
+      "topics": [
+        {
+          "title": "Operating systems: the manager in the middle",
+          "description": "The operating system (OS) manages the computer's resources and lets you interact with it. The kernel is the core of the OS: it talks directly to the hardware, runs programs, and manages memory and files. A program is an app you can run, like a web browser. A process is a program that is actually running right now. Windows, Mac and Linux are the most common operating systems."
+        },
+        {
+          "title": "Remote connections: SSH, VPN and RDP",
+          "description": "Remote connection lets you manage computers from anywhere. SSH is a secure way for one computer to connect to another, and it is common on Linux. A VPN lets you connect to a private work network over the internet. RDP is Microsoft's way for Windows computers to connect to each other. PuTTY is a free tool that can make SSH connections."
+        },
+        {
+          "title": "Two ways to control a computer: GUI and CLI",
+          "description": "A GUI (graphical user interface) is the visual way to use a computer: icons, windows and buttons. A CLI (command line interface) is the text way: you type commands and the computer runs them. On Windows the CLIs are Command Prompt and PowerShell. On Linux the CLI is called a shell, and the language is usually Bash. The command line is faster for repeated tasks, and it is the only way to manage some servers."
+        },
+        {
+          "title": "Paths, folders and moving around",
+          "description": "A path is the location of a file or folder, like C:\\Users\\Cindy\\Desktop on Windows or /home/cindy/Desktop on Linux. Windows uses backslashes and drive letters (C:). Linux uses forward slashes and starts at the root directory, written as /. An absolute path starts from the very top of the drive. A relative path starts from where you are now. The command pwd shows where you are, cd moves you to another folder, and cd .. moves you up one level. Pressing Tab completes a file or folder name for you."
+        },
+        {
+          "title": "Working with files: list, copy, move, delete",
+          "description": "The command ls lists files and folders (ls -l shows details, ls -a shows hidden files). mkdir makes a new folder. cp copies files, mv moves or renames them, and rm deletes them. Warning: rm deletes permanently, it does not use the Recycle Bin. A wildcard, the * character, lets you work on many files at once, for example cp *.jpeg Desktop copies every photo ending in .jpeg. In PowerShell, cp is an alias for Copy-Item, and ls is an alias for Get-ChildItem."
+        },
+        {
+          "title": "Reading and searching inside files",
+          "description": "cat shows the whole contents of a file. For a long file, more (Windows) or less (Linux) shows it one page at a time. head shows the first lines, tail shows the last lines. To find a word inside files, use Select-String (or sls) in PowerShell and grep in Linux. The pipe character | sends the output of one command into another command, for example ls -la /etc | grep bluetooth."
+        },
+        {
+          "title": "Input, output and redirection",
+          "description": "Every command has three streams: standard input (stdin, what goes in), standard output (stdout, the normal result), and standard error (stderr, error messages). The > symbol sends output to a file instead of the screen, and it overwrites the file. The >> symbol adds to the end of a file instead of overwriting it. The 2> symbol sends error messages to a file. To throw errors away, send them to $null in PowerShell or /dev/null in Linux."
+        },
+        {
+          "title": "Users, groups and passwords",
+          "description": "A standard user can use the computer but cannot install software or change system settings. An administrator (admin) has full control. On Linux, the root user is the superuser with all power, and sudo lets you run one command as root. Users are grouped together so you can give a whole group the same access at once. On Windows you manage users in Computer Management or with net user. On Linux you use useradd and userdel, and passwd to change a password. A good rule: if a password may be compromised, force the user to change it at next login."
+        },
+        {
+          "title": "File permissions",
+          "description": "Permissions decide who can read, write, or run a file. In Linux, every file has three sets of permissions: owner, group, and everyone else. Each set is read (r = 4), write (w = 2), and execute (x = 1). The command ls -l shows them, like -rwxrw-r--. The command chmod changes them, for example chmod 755 myfile or chmod u+x myfile. In Windows, permissions live in the Security tab of a file's properties, and the icacls command shows them from the command line."
+        },
+        {
+          "title": "Installing software and package managers",
+          "description": "A package manager makes installing, updating and removing software easy, including its dependencies (other software it needs to work). On Ubuntu Linux the package manager is APT: sudo apt install gimp installs a program, sudo apt remove gimp removes it, and sudo apt update refreshes the list of available software. On Windows, software often comes as a .exe or .msi file, and PowerShell has Install-Package. Packages come from repositories, which are central storage places for software."
+        },
+        {
+          "title": "Processes: what is running right now",
+          "description": "A process is a program that is running. Every process has a unique number called a PID (process ID). In Windows, Task Manager (Ctrl+Shift+Esc) shows running processes, and tasklist and taskkill work from the command line. In Linux, ps -x shows your processes, ps -ef shows them all, and top shows live CPU and memory use. The kill command stops a process by its PID. Ctrl+C sends an interrupt signal to stop the program in front of you."
+        },
+        {
+          "title": "Logs: the computer's diary",
+          "description": "Logs are files that record what happened on a computer: errors, logins, and system events. On Windows, logs live in Event Viewer. On Linux, logs live in /var/log, and /var/log/syslog records almost everything, so it is a great first stop when troubleshooting. Old logs are cleaned up automatically by a system called log rotation. If you manage many computers, centralized logging puts all their logs in one place."
+        },
+        {
+          "title": "Remote access and file transfer",
+          "description": "SSH lets you connect to another computer securely over a network. You need an SSH client on your computer and an SSH server on the other one. SSH keys come in a pair: a public key that locks things, and a private key that unlocks them. To copy files over SSH, use scp on Linux, or pscp, which comes with PuTTY, on Windows. A VPN lets you connect to a private work network over the internet."
+        },
+        {
+          "title": "Disks, partitions and filesystems",
+          "description": "A filesystem keeps track of files on a disk. Windows normally uses NTFS, Linux normally uses Ext4, and FAT32 works on almost every system. A partition is a section of a disk that you can manage separately. The partition table tells the computer how the disk is divided: MBR is the older style (limited to 2 TB and 4 main partitions), GPT is the newer style (bigger disks, almost unlimited partitions). Diskpart manages disks on Windows, and parted does the same on Linux. Mounting makes a disk or filesystem available to use."
+        },
+        {
+          "title": "Commands for checking the network",
+          "description": "The command line is often faster than clicking through menus. ipconfig (Windows) or ip a (Linux) shows the PC's IP address, gateway and DNS servers. ipconfig /flushdns clears saved DNS lookups when a website worked yesterday and fails today. ping google.com tests if a host can be reached, and ping 8.8.8.8 tests the connection without DNS: if the IP works but the name does not, suspect DNS. tracert (Windows) or traceroute (Linux) shows each hop to a destination. nslookup asks DNS to resolve a name. netstat -ano lists active connections and ports."
+        },
+        {
+          "title": "Commands for checking the computer",
+          "description": "tasklist (Windows) or ps aux and top (Linux) list running programs and show which one is using all the CPU or memory. taskkill /PID 1234 /F force-closes a frozen program. sfc /scannow scans and repairs Windows system files. chkdsk /f checks a disk for errors and may need a restart. gpupdate /force refreshes Group Policy immediately when a new policy, printer or mapped drive is not appearing. On Linux, df -h shows free disk space, du -sh folder shows how big a folder is, and systemctl status <service> checks if a service is running."
+        },
+        {
+          "title": "Asking a command for help, and staying safe",
+          "description": "Every command can explain itself: type command /? on Windows or man command on Linux, for example man ls. Use this before guessing. Never run a command you copied from a random website without understanding it. On Linux, rm -rf deletes without asking, there is no Recycle Bin. Run repair commands as Administrator or root only when the ticket calls for it, and always record the exact command and its output in the ticket. Practise on a test machine first, never on a live user's computer."
+        }
+      ],
+      "terms": [
+        {
+          "term": "CLI",
+          "definition": "Command Line Interface. Controlling a computer by typing text commands instead of clicking."
+        },
+        {
+          "term": "GUI",
+          "definition": "Graphical User Interface. The visual way to use a computer: windows, icons and buttons."
+        },
+        {
+          "term": "Shell",
+          "definition": "A program that reads your typed commands and runs them. On Linux the most common shell is Bash."
+        },
+        {
+          "term": "Bash",
+          "definition": "Bourne Again Shell. The most common command language on Linux."
+        },
+        {
+          "term": "PowerShell",
+          "definition": "Microsoft's command line for Windows. Its commands use a verb-noun style, like Get-ChildItem."
+        },
+        {
+          "term": "Path",
+          "definition": "The location of a file or folder, like C:\\Users\\Cindy\\Desktop or /home/cindy/Desktop."
+        },
+        {
+          "term": "Absolute path",
+          "definition": "A path that starts from the very top of the drive, so it works from anywhere."
+        },
+        {
+          "term": "Relative path",
+          "definition": "A path that starts from the folder you are in right now."
+        },
+        {
+          "term": "Wildcard",
+          "definition": "A character, usually *, that stands for many things at once, for example *.jpeg means all JPEG files."
+        },
+        {
+          "term": "Pipe (|)",
+          "definition": "A symbol that sends the output of one command into the input of another command."
+        },
+        {
+          "term": "Redirect (>)",
+          "definition": "A symbol that sends a command's output into a file instead of onto the screen. >> adds to the file instead of overwriting it."
+        },
+        {
+          "term": "sudo",
+          "definition": "Superuser do. Runs one command with administrator power on Linux."
+        },
+        {
+          "term": "Root user",
+          "definition": "The superuser on Linux. The first user, with full power over the system. Staying logged in as root is risky."
+        },
+        {
+          "term": "Administrator",
+          "definition": "A user with full control of a computer: they can install software, change settings, and manage other users."
+        },
+        {
+          "term": "Group",
+          "definition": "A set of users grouped together so they can be given the same access at once."
+        },
+        {
+          "term": "Permissions",
+          "definition": "Rules that decide who can read, write, or run a file. In Linux they are r (read), w (write) and x (execute)."
+        },
+        {
+          "term": "chmod",
+          "definition": "The Linux command that changes a file's permissions, for example chmod 755 myfile."
+        },
+        {
+          "term": "Process",
+          "definition": "A program that is running right now."
+        },
+        {
+          "term": "PID",
+          "definition": "Process ID. The unique number the system gives to a running process."
+        },
+        {
+          "term": "Daemon / Service",
+          "definition": "A program that runs in the background and provides a service, without needing you to interact with it."
+        },
+        {
+          "term": "Log",
+          "definition": "A file that records events on a computer, like a diary. Windows uses Event Viewer; Linux keeps logs in /var/log."
+        },
+        {
+          "term": "Event Viewer",
+          "definition": "The Windows tool that shows system logs and events."
+        },
+        {
+          "term": "NTFS",
+          "definition": "New Technology File System. The normal filesystem for Windows."
+        },
+        {
+          "term": "Ext4",
+          "definition": "Fourth Extended Filesystem. The normal filesystem for Linux."
+        },
+        {
+          "term": "FAT32",
+          "definition": "A simple filesystem that works on Windows, Mac and Linux, useful for USB drives."
+        },
+        {
+          "term": "Partition",
+          "definition": "A section of a disk that you can manage separately, with its own filesystem."
+        },
+        {
+          "term": "MBR",
+          "definition": "Master Boot Record. The older partition table style, limited to 2 TB disks and 4 main partitions."
+        },
+        {
+          "term": "GPT",
+          "definition": "GUID Partition Table. The newer partition table style, for disks over 2 TB and many partitions."
+        },
+        {
+          "term": "Driver",
+          "definition": "Software that helps the operating system talk to a piece of hardware, like a network card or printer."
+        },
+        {
+          "term": "Package manager",
+          "definition": "A tool that installs, updates and removes software, including the extra software it depends on. APT is the one on Ubuntu."
+        },
+        {
+          "term": "APT",
+          "definition": "Advanced Package Tool. The package manager on Ubuntu Linux. Example: sudo apt install gimp."
+        },
+        {
+          "term": "Registry",
+          "definition": "The central place in Windows where most system and program settings are stored."
+        },
+        {
+          "term": "Mounting",
+          "definition": "Making a disk or filesystem available for the computer to use."
+        },
+        {
+          "term": "Kernel",
+          "definition": "The core of the operating system. It manages programs, memory, files and hardware."
+        },
+        {
+          "term": "ipconfig",
+          "definition": "A Windows command that shows the PC's IP address, gateway and DNS servers. ipconfig /all shows the full details, ipconfig /flushdns clears saved DNS lookups."
+        },
+        {
+          "term": "ping",
+          "definition": "A command that tests if a host can be reached. ping 8.8.8.8 tests the connection without DNS; ping google.com also tests DNS."
+        },
+        {
+          "term": "tracert / traceroute",
+          "definition": "A command that shows each hop a packet takes to reach its destination. On Windows it is called tracert, on Linux traceroute."
+        },
+        {
+          "term": "nslookup",
+          "definition": "A command that asks DNS to resolve a name, for example nslookup example.com, to confirm DNS is answering."
+        },
+        {
+          "term": "netstat",
+          "definition": "A Windows command that lists active connections and ports. netstat -ano also shows the process ID using each connection."
+        },
+        {
+          "term": "sfc /scannow",
+          "definition": "A Windows command, run as Administrator, that scans and repairs Windows system files."
+        },
+        {
+          "term": "chkdsk",
+          "definition": "A Windows command that checks a disk for errors. chkdsk /f fixes errors and may need a restart."
+        },
+        {
+          "term": "tasklist / taskkill",
+          "definition": "Windows commands to list running programs (tasklist) and stop one by its process ID (taskkill /PID 1234 /F)."
+        },
+        {
+          "term": "ls -l",
+          "definition": "A Linux command that lists files with details and permissions, so you can see who can read, write or run each file."
+        },
+        {
+          "term": "grep",
+          "definition": "A Linux command that searches text in a file, for example grep 'error' file.log."
+        }
+      ],
+      "onTheJob": [
+        "A user deleted an important file. First check the Recycle Bin on Windows. If it was deleted with rm in the command line, it is gone for good, so check the backup.",
+        "A user cannot save to a shared folder. Check the file permissions with ls -l on Linux or the Security tab on Windows. They may have read access but not write access.",
+        "A program is frozen. Open Task Manager (Ctrl+Shift+Esc) on Windows or run top on Linux, find the process, and end it by its PID.",
+        "A user's computer is running out of disk space. Use the command line to find the biggest folders, and check whether old logs or downloads can be cleaned up.",
+        "A user forgot their password. On Windows, reset it and tick 'User must change password at next logon'. On Linux, use passwd, or passwd -e to force a change at next login.",
+        "A user has no internet: run ipconfig, no IP address (169.254.x.x) means DHCP failed; an address is present but ping 8.8.8.8 fails means the network or gateway is the problem; ping 8.8.8.8 works but ping google.com fails means DNS is the problem, try ipconfig /flushdns and check the DNS server."
+      ],
+      "quiz": [
+        {
+          "q": "What is the difference between a GUI and a CLI?",
+          "options": [
+            "A GUI uses clicks and pictures, a CLI uses typed text commands",
+            "A GUI is only for Linux",
+            "A CLI is only for phones",
+            "There is no difference"
+          ],
+          "answer": 0,
+          "explanation": "A GUI is visual: icons, windows and buttons. A CLI is text: you type commands and the computer runs them."
+        },
+        {
+          "q": "Which command shows you the folder you are currently in?",
+          "options": [
+            "cd",
+            "ls",
+            "pwd",
+            "mkdir"
+          ],
+          "answer": 2,
+          "explanation": "pwd means print working directory. It tells you where you are. cd changes folder, ls lists files, mkdir makes a folder."
+        },
+        {
+          "q": "What does the command 'rm' do, and why should you be careful with it?",
+          "options": [
+            "It renames a file, and it is always safe",
+            "It deletes files permanently, without sending them to the Recycle Bin",
+            "It copies files to another folder",
+            "It reads a file aloud"
+          ],
+          "answer": 1,
+          "explanation": "rm removes files permanently. Unlike deleting in the GUI, there is no Recycle Bin safety net, so double-check before you press Enter."
+        },
+        {
+          "q": "In Linux, what do the letters r, w and x mean in file permissions?",
+          "options": [
+            "Run, wait, exit",
+            "Read, write, execute",
+            "Rename, wipe, export",
+            "Right, wrong, extra"
+          ],
+          "answer": 1,
+          "explanation": "r is read (4), w is write (2), x is execute (1). Together they add up: rwx is 7, so chmod 755 means the owner can do everything and others can read and run."
+        },
+        {
+          "q": "What does 'sudo' do in Linux?",
+          "options": [
+            "It shuts the computer down",
+            "It runs one command with administrator (superuser) power",
+            "It lists all users",
+            "It installs Windows"
+          ],
+          "answer": 1,
+          "explanation": "sudo means superuser do. It runs a single command with admin power, so you do not have to stay logged in as root, which is risky."
+        },
+        {
+          "q": "What does the pipe symbol | do?",
+          "options": [
+            "It deletes a file",
+            "It sends the output of one command into the input of another command",
+            "It creates a new folder",
+            "It changes your password"
+          ],
+          "answer": 1,
+          "explanation": "The pipe connects two commands. For example, ls -la /etc | grep bluetooth lists files and then searches that list for bluetooth."
+        },
+        {
+          "q": "A user reports a problem and you need to see what the system recorded. Where do you look first on Linux?",
+          "options": [
+            "/var/log/syslog",
+            "/home/user/Desktop",
+            "/etc/passwd",
+            "/dev/null"
+          ],
+          "answer": 0,
+          "explanation": "/var/log/syslog records almost everything on a Linux system, so it is the best first stop when troubleshooting. On Windows, use Event Viewer."
+        },
+        {
+          "q": "What is a PID?",
+          "options": [
+            "A password ID",
+            "The unique number given to a running process",
+            "A type of file",
+            "A network cable"
+          ],
+          "answer": 1,
+          "explanation": "PID stands for Process ID. Every running process gets a unique number, which you use with commands like kill or taskkill."
+        },
+        {
+          "q": "Which filesystem does Windows normally use, and which does Linux normally use?",
+          "options": [
+            "Windows uses Ext4, Linux uses NTFS",
+            "Windows uses NTFS, Linux uses Ext4",
+            "Both use FAT32",
+            "Windows uses GPT, Linux uses MBR"
+          ],
+          "answer": 1,
+          "explanation": "Windows normally uses NTFS and Linux normally uses Ext4. FAT32 works on both, which is handy for USB drives."
+        },
+        {
+          "q": "How do you install a program on Ubuntu Linux?",
+          "options": [
+            "Double-click any file",
+            "sudo apt install, followed by the program name",
+            "Type install and press Enter",
+            "You cannot install programs on Linux"
+          ],
+          "answer": 1,
+          "explanation": "On Ubuntu, the APT package manager installs software. For example: sudo apt install gimp. Remove it with sudo apt remove gimp."
+        },
+        {
+          "q": "ping 8.8.8.8 works, but ping google.com fails with 'could not find host.' What is the most likely problem?",
+          "options": [
+            "The network cable is unplugged.",
+            "DNS, the PC can reach the internet, but cannot turn names into IP addresses.",
+            "The monitor is broken.",
+            "The password is wrong."
+          ],
+          "answer": 1,
+          "explanation": "Pinging a raw IP skips DNS. If the IP works and the name does not, DNS is the suspect, try ipconfig /flushdns and check the DNS server."
+        },
+        {
+          "q": "Which command checks a Windows disk for errors, and which command shows Linux file permissions?",
+          "options": [
+            "sfc /scannow and ping.",
+            "chkdsk and ls -l.",
+            "ipconfig and chmod.",
+            "tracert and grep."
+          ],
+          "answer": 1,
+          "explanation": "chkdsk checks the disk; ls -l lists files with their permission string (rwx). chmod changes permissions, it does not just show them."
+        },
+        {
+          "q": "Why should you check a command's built-in help, with command /? on Windows or man command on Linux, before using an unfamiliar command?",
+          "options": [
+            "It is a waste of time; just guess the switches.",
+            "It shows the command's real options and examples, so you do not run a destructive command by mistake.",
+            "It installs the command.",
+            "It deletes the command's history."
+          ],
+          "answer": 1,
+          "explanation": "The built-in help is the fastest reliable source. Guessing is how rm -rf accidents and wrong-drive formats happen. Practise on a test machine first."
+        }
+      ]
+    },
+    {
+      "id": "looking-after-systems",
+      "title": "Looking After Systems",
+      "icon": "🖧️",
+      "short": "Servers, cloud, users, rules, backups, and the hardware lifecycle.",
+      "summary": "This looks at the bigger picture: how a whole company's computers, servers and services are kept running. You learn what a system administrator does, how hardware is bought, set up, maintained and retired, how to back up data and recover from disasters, and how cloud services, directory services and email work. It also teaches the careful habits of the job: test changes first, keep backups, and write down what you did.",
+      "topics": [
+        {
+          "title": "What is system administration?",
+          "description": "IT infrastructure is all the hardware, software, networks and services a company needs to work. A system administrator (sysadmin) works in the background to keep it all running and to stop IT disasters before they happen. In a small company one person may do everything. In a big company the work is split into roles like network administrator and database administrator. A server is a machine or program that provides a service, and the machines that use it are called clients."
+        },
+        {
+          "title": "Servers, data centres and the cloud",
+          "description": "Server hardware comes in different shapes: towers that stand up, rack servers that lie flat in a 19-inch rack, and smaller blade servers. A data centre is a building full of hundreds or thousands of servers. Cloud computing means you can use data, apps and storage from anywhere with an internet connection, because the servers live somewhere else. A KVM switch lets you control several computers with one keyboard, monitor and mouse."
+        },
+        {
+          "title": "The hardware lifecycle",
+          "description": "Every company computer goes through four stages. Procurement: buying or reusing hardware for an employee. Deployment: setting it up so the employee can do their job. Maintenance: updating software and fixing problems. Retirement: removing hardware properly when it is no longer usable or needed. Before you hand out or retire a machine, ask: when was it built, when was it first used, who used it before, and what happens to it next?"
+        },
+        {
+          "title": "Rules and policies",
+          "description": "Good rules protect the company. Users should probably not install their own software, because they might install something harmful by mistake. Passwords should be complex, with symbols, numbers and letters. A company phone should always have a password or lock, because phones get lost. And when you have administrator power, do not use it to look at private information you have no business seeing."
+        },
+        {
+          "title": "Applying changes safely",
+          "description": "Never make changes directly on the live system, called production, if you can avoid it. Test first in a test environment, a copy that no real users depend on. Keep a rollback plan, a way to go back to how things were before, for example by saving a copy of the settings first. For big services, try the change on a small group of servers first, called canaries, to catch problems early. And remember: with great power comes great responsibility. Think before you type, because admin mistakes can be big."
+        },
+        {
+          "title": "Cloud service models: IaaS, PaaS, SaaS and more",
+          "description": "IaaS (Infrastructure as a Service) means renting ready-made virtual machines instead of buying your own servers, for example Amazon EC2 or Google Compute Engine. PaaS (Platform as a Service) gives you a whole platform to build and run an app, like Heroku or Google App Engine. SaaS (Software as a Service) is software you use in a browser, like Microsoft 365 or Google Workspace, instead of installing it. NaaS (Network as a Service) rents out networking, and DaaS (Directory as a Service) manages users, access and devices from one place."
+        },
+        {
+          "title": "Network services: DNS, DHCP, NTP and file transfer",
+          "description": "DNS maps names to IP addresses, so a website name finds the right server. DHCP gives computers their network settings automatically. NTP keeps the clocks on all computers in sync, which matters because many services depend on correct time. FTP transfers files between computers (port 21) but is not secure. SFTP is the secure version, sent through SSH. TFTP is simpler and needs no login, so it is used for files that do not need to be secret, like operating system installers for PXE boot, which lets a computer start up from software on the network."
+        },
+        {
+          "title": "Directory services and LDAP",
+          "description": "A directory service keeps all the information about users, groups, computers and other things in one central place, instead of on every machine. It uses a structure of containers called organizational units (OUs), like folders, and settings flow down to everything inside. LDAP is the protocol used to look up and change that information. Active Directory and OpenLDAP are popular directory services. Together, directory services provide AAA: authentication (who are you), authorization (what can you do), and accounting (what did you do)."
+        },
+        {
+          "title": "Email and web services",
+          "description": "To set up email for a company, you need a domain name and then a way to send and receive mail. POP3 downloads email to one device and deletes it from the server. IMAP keeps mail on the server so you can read it on many devices. SMTP is the protocol for sending email. HTTPS is the secure version of HTTP, protected by TLS (SSL is the older version). A certificate from a certificate authority proves a website is who it says it is. A web server stores and serves website content, and databases store, search and manage large amounts of data."
+        },
+        {
+          "title": "Backups and disaster recovery",
+          "description": "Backups are copies of important data kept somewhere safe, so you can restore it after a loss. A full backup copies everything. A differential backup copies only what changed since the last full backup. An incremental backup copies only what changed since the last backup of any kind, which saves space but means you need every piece to restore. Keep backups in more than one place, including off-site, in case the building itself is damaged. RAID combines several disks into one big virtual disk, but RAID is not a backup: it does not protect against deleted or corrupted files."
+        },
+        {
+          "title": "When things go wrong: the post-mortem",
+          "description": "A disaster recovery plan is a written set of steps for what to do before, during and after an emergency, so downtime and data loss stay as small as possible. After an incident, write a post-mortem: a short summary of what happened and how long it lasted, a timeline, the root cause, how it was fixed, and what you will do so it does not happen again. Test your recovery plan regularly, so you know it works before you need it."
+        }
+      ],
+      "terms": [
+        {
+          "term": "System administrator (sysadmin)",
+          "definition": "The person who keeps a company's IT systems running and prevents IT disasters."
+        },
+        {
+          "term": "IT infrastructure",
+          "definition": "All the hardware, software, networks and services a company needs to work."
+        },
+        {
+          "term": "Server",
+          "definition": "A machine or program that provides a service to other machines, like a website or email."
+        },
+        {
+          "term": "Client",
+          "definition": "A machine or program that uses a service provided by a server."
+        },
+        {
+          "term": "Data centre",
+          "definition": "A building that stores hundreds or thousands of servers."
+        },
+        {
+          "term": "Cloud computing",
+          "definition": "Using data, apps and storage over the internet, instead of owning the hardware yourself."
+        },
+        {
+          "term": "IaaS",
+          "definition": "Infrastructure as a Service. Renting ready-made virtual machines instead of buying your own servers."
+        },
+        {
+          "term": "PaaS",
+          "definition": "Platform as a Service. A ready platform to build, run and manage an app, without managing the servers."
+        },
+        {
+          "term": "SaaS",
+          "definition": "Software as a Service. Software you use in a browser, hosted and managed by someone else, like Microsoft 365."
+        },
+        {
+          "term": "Hardware lifecycle",
+          "definition": "The four stages of a company computer: procurement, deployment, maintenance, retirement."
+        },
+        {
+          "term": "Procurement",
+          "definition": "Buying or reusing hardware for an employee."
+        },
+        {
+          "term": "Deployment",
+          "definition": "Setting up hardware so an employee can do their job."
+        },
+        {
+          "term": "Retirement",
+          "definition": "Properly removing hardware when it is no longer usable or needed."
+        },
+        {
+          "term": "Production",
+          "definition": "The live systems that real users depend on. Changes here are risky, so test first."
+        },
+        {
+          "term": "Test environment",
+          "definition": "A copy of the live system where you can try changes safely, without affecting real users."
+        },
+        {
+          "term": "Rollback",
+          "definition": "Going back to the way things were before a change, if the change causes a problem."
+        },
+        {
+          "term": "Canary",
+          "definition": "A small group of servers you try a change on first, to catch problems before it reaches everyone."
+        },
+        {
+          "term": "Backup",
+          "definition": "A copy of important data kept somewhere safe, so it can be restored after a loss."
+        },
+        {
+          "term": "Disaster recovery plan",
+          "definition": "A written plan for what to do before, during and after an emergency, to keep downtime and data loss small."
+        },
+        {
+          "term": "RAID",
+          "definition": "Redundant Array of Independent Disks. Several disks combined into one big virtual disk. It is not a backup."
+        },
+        {
+          "term": "Post-mortem",
+          "definition": "A report written after an incident: what happened, why, how it was fixed, and how to stop it happening again."
+        },
+        {
+          "term": "LDAP",
+          "definition": "Lightweight Directory Access Protocol. The protocol used to look up and change information in a directory service."
+        },
+        {
+          "term": "Active Directory",
+          "definition": "Microsoft's directory service. It keeps users, groups and computers in one central place."
+        },
+        {
+          "term": "DNS",
+          "definition": "Domain Name System. It maps names like google.com to IP addresses."
+        },
+        {
+          "term": "DHCP",
+          "definition": "Dynamic Host Configuration Protocol. It gives computers their network settings automatically."
+        },
+        {
+          "term": "NTP",
+          "definition": "Network Time Protocol. It keeps the clocks on networked computers in sync."
+        },
+        {
+          "term": "FTP",
+          "definition": "File Transfer Protocol. A way to move files between computers. Port 21. Not secure on its own."
+        },
+        {
+          "term": "SFTP",
+          "definition": "Secure File Transfer Protocol. The secure version of FTP, sent through SSH and encrypted."
+        },
+        {
+          "term": "POP3",
+          "definition": "Post Office Protocol. Downloads email to one device and deletes it from the server."
+        },
+        {
+          "term": "IMAP",
+          "definition": "Internet Message Access Protocol. Keeps email on the server so you can read it on many devices."
+        },
+        {
+          "term": "SMTP",
+          "definition": "Simple Mail Transfer Protocol. The protocol used for sending email."
+        },
+        {
+          "term": "HTTPS",
+          "definition": "Hypertext Transfer Protocol Secure. The secure, encrypted version of HTTP for websites."
+        },
+        {
+          "term": "TLS",
+          "definition": "Transport Layer Security. The protocol that keeps web browsing and other traffic secure. SSL is the older version."
+        },
+        {
+          "term": "Load balancer",
+          "definition": "A tool that spreads incoming requests evenly across several servers, so no one server is overloaded."
+        },
+        {
+          "term": "Autoscaling",
+          "definition": "Automatically adding or removing servers as demand goes up or down, so you only pay for what you use."
+        }
+      ],
+      "onTheJob": [
+        "A new employee starts on Monday. Create their user account in the directory service, give them the right group access, set a temporary password, and make sure their laptop is deployed and ready.",
+        "An employee leaves the company. Remove their accounts and access on the same day, and collect and wipe their hardware before it is reused or retired.",
+        "A server update is planned. Do it in a monthly batch, take the service offline at an agreed time, test the update in the test environment first, and have a rollback plan ready.",
+        "A user says their files are gone. Check the backup first. Restore from the most recent backup, and check that the backup actually ran before you promise anything.",
+        "A website shows an error. Remember: a 4xx error usually means a problem on the user's side, a 5xx error usually means a problem on the server side."
+      ],
+      "quiz": [
+        {
+          "q": "What does a system administrator (sysadmin) do?",
+          "options": [
+            "They design websites",
+            "They keep a company's IT systems running and prevent IT disasters",
+            "They sell computers",
+            "They write phone apps"
+          ],
+          "answer": 1,
+          "explanation": "A sysadmin works in the background to make sure the company's hardware, software and networks always work."
+        },
+        {
+          "q": "What are the four stages of the hardware lifecycle, in order?",
+          "options": [
+            "Buy, use, break, throw away",
+            "Procurement, deployment, maintenance, retirement",
+            "Order, install, update, restart",
+            "Purchase, repair, replace, recycle"
+          ],
+          "answer": 1,
+          "explanation": "Procurement is buying or reusing hardware. Deployment is setting it up. Maintenance is updating and fixing it. Retirement is removing it properly when it is done."
+        },
+        {
+          "q": "You are about to make a change to a live server. What is the safest first step?",
+          "options": [
+            "Make the change directly on the live server",
+            "Test the change in a test environment first, and have a rollback plan",
+            "Ask a user to try it",
+            "Turn the server off"
+          ],
+          "answer": 1,
+          "explanation": "Never test on production if you can avoid it. Try the change in a test environment, and keep a way to roll back if something goes wrong."
+        },
+        {
+          "q": "What is the difference between SaaS, PaaS and IaaS?",
+          "options": [
+            "They are all the same",
+            "SaaS is software in a browser, PaaS is a platform to build apps on, IaaS is renting virtual machines",
+            "SaaS is for servers only",
+            "IaaS is only for email"
+          ],
+          "answer": 1,
+          "explanation": "SaaS: use software in a browser, like Microsoft 365. PaaS: build and run an app on a ready platform, like Heroku. IaaS: rent virtual machines, like Amazon EC2."
+        },
+        {
+          "q": "What is the difference between a full backup, a differential backup and an incremental backup?",
+          "options": [
+            "A full backup copies everything, a differential copies what changed since the last full backup, an incremental copies what changed since the last backup of any kind",
+            "They all copy everything",
+            "An incremental backup copies everything",
+            "A full backup only copies new files"
+          ],
+          "answer": 0,
+          "explanation": "Full copies everything. Differential copies changes since the last full backup. Incremental copies only the newest changes, so it is the most efficient but needs every piece to restore."
+        },
+        {
+          "q": "Is RAID a backup?",
+          "options": [
+            "Yes, it replaces backups completely",
+            "No. RAID combines disks, but it does not protect against deleted or corrupted files",
+            "Only if you have 10 disks",
+            "Yes, but only on Mondays"
+          ],
+          "answer": 1,
+          "explanation": "RAID combines several disks into one big virtual disk. It helps if a disk fails, but it will not bring back a file that was deleted or corrupted. You still need backups."
+        },
+        {
+          "q": "What is a post-mortem?",
+          "options": [
+            "A medical report",
+            "A report written after an incident, with what happened, why, how it was fixed, and how to stop it happening again",
+            "A type of backup",
+            "A server update"
+          ],
+          "answer": 1,
+          "explanation": "A post-mortem documents the summary, timeline, root cause, fix, and actions to prevent the same problem. It is how a team learns from mistakes."
+        },
+        {
+          "q": "Which email protocol downloads mail to one device and deletes it from the server, and which keeps it on the server?",
+          "options": [
+            "POP3 downloads and deletes; IMAP keeps it on the server",
+            "IMAP downloads and deletes; POP3 keeps it on the server",
+            "SMTP does both",
+            "Neither does either"
+          ],
+          "answer": 0,
+          "explanation": "POP3 downloads email to one device and removes it from the server. IMAP keeps mail on the server, so you can read it on many devices. SMTP is for sending."
+        },
+        {
+          "q": "What is LDAP used for?",
+          "options": [
+            "Sending email",
+            "Looking up and changing information in a directory service, like users and groups",
+            "Backing up files",
+            "Encrypting Wi-Fi"
+          ],
+          "answer": 1,
+          "explanation": "LDAP is the protocol for talking to a directory service. Active Directory and OpenLDAP use it to manage users, groups and computers in one place."
+        },
+        {
+          "q": "A website shows a 500 error. What does that usually mean?",
+          "options": [
+            "The user typed the wrong address",
+            "A problem on the server side",
+            "The user's Wi-Fi is off",
+            "The browser needs an update"
+          ],
+          "answer": 1,
+          "explanation": "HTTP codes starting with 4xx usually mean a client-side problem. Codes starting with 5xx usually mean a server-side problem."
+        }
+      ]
+    },
+    {
+      "id": "helping-people",
+      "title": "Helping People",
+      "icon": "😀",
+      "short": "Customer service, tickets and fixing problems step by step.",
+      "summary": "Technology is only half the job. The other half is people. Users call you when their work is blocked and they are often stressed. Your job is to listen carefully, ask good questions, find the cause step by step, fix it or pass it to the right person, and write down what you did. A calm, clear helper who documents their work is worth as much as any technical skill.",
+      "topics": [
+        {
+          "title": "Listen first, then ask good questions",
+          "description": "Start by listening to what the user says, without interrupting. Then ask simple questions: What were you trying to do? What happened instead? When did it start? Has anything changed recently? Did it ever work before? Good questions narrow the problem down fast. The notes call this following the cookie crumbs: each answer leads you closer to the cause."
+        },
+        {
+          "title": "The troubleshooting steps, in order",
+          "description": "Follow the same steps every time so nothing gets missed. 1. Listen and identify the problem. 2. Reproduce it: try the same steps yourself. 3. Check the simple things first: cables, power, Wi-Fi, is it plugged in, is it turned on. 4. Isolate the problem: is it one user or everyone, one computer or the whole network? 5. Research: check the knowledge base and the logs. 6. Fix it. 7. Test it with the user. 8. Document what you did, so the next person does not start from zero."
+        },
+        {
+          "title": "Reproduction case: prove you can see the problem",
+          "description": "A reproduction case is a short roadmap that lets anyone retrace the steps to the problem. Answer three questions: What steps did you take to get to this point? What is the unexpected or bad result? What is the expected result? Always do this in a test environment, never on the live system. After your fix, retrace the same steps. If the expected result happens now, the fix worked."
+        },
+        {
+          "title": "Customer service: empathy and tone",
+          "description": "Two skills matter most for good solutions: troubleshooting and customer service. Show empathy: the user's work is blocked and that is stressful. Use a calm, friendly tone. Explain what you are doing in plain words, and say what happens next and when you will update them. If a user is upset, listen first, stay calm, do not take it personally, and never argue."
+        },
+        {
+          "title": "Writing it down: tickets and notes",
+          "description": "A ticket is the written record of a user's problem: who reported it, what is wrong, what you tried, and how it was fixed. Good notes help the next person who sees the same problem, and they are the raw material for a post-mortem later. Write down each step as you go, not from memory at the end of the day."
+        },
+        {
+          "title": "When you do not know the answer",
+          "description": "Nobody knows every fix. Do not guess. Try the simple checks first, search the knowledge base, read the logs, and ask a senior colleague. If the problem belongs to another team, pass it on with clear notes about everything you already tried, so the user does not have to explain it all again. Then follow up so the user is not left waiting."
+        },
+        {
+          "title": "Think before you type",
+          "description": "With administrator rights your actions have bigger consequences than a normal user's. A wrong delete, a reboot of the wrong machine, or breaking the connection you are using to manage a remote machine can all happen if you are not careful. Slow down, double-check what you typed, and respect people's privacy: never use admin rights to look at private information you have no business seeing."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Ticket",
+          "definition": "The written record of a user's problem: who reported it, what is wrong, what you tried, and how it was fixed."
+        },
+        {
+          "term": "Troubleshooting",
+          "definition": "Finding the cause of a problem step by step: asking questions, isolating the problem, following the clues, and reading logs."
+        },
+        {
+          "term": "Reproduction case",
+          "definition": "A short roadmap that lets anyone retrace the steps that led to a problem: what you did, what went wrong, and what should have happened."
+        },
+        {
+          "term": "Root cause",
+          "definition": "The real, underlying reason a problem happened, not just the symptom you can see."
+        },
+        {
+          "term": "Post-mortem",
+          "definition": "A report written after an incident: what happened, why, how it was fixed, and how to stop it happening again."
+        },
+        {
+          "term": "Escalation",
+          "definition": "Passing a problem to someone with more access or knowledge, with clear notes about what you already tried."
+        },
+        {
+          "term": "Empathy",
+          "definition": "Understanding how the user feels. Their work is blocked and that is stressful, so a calm, kind tone matters."
+        },
+        {
+          "term": "Knowledge base",
+          "definition": "A shared collection of fixes and how-to guides that the support team writes and searches when a problem comes up."
+        },
+        {
+          "term": "Documentation",
+          "definition": "Writing down what you did, step by step, so the next person does not have to start from zero."
+        },
+        {
+          "term": "Customer service",
+          "definition": "How you treat the people you help: listening, explaining clearly, staying calm, and following up."
+        }
+      ],
+      "onTheJob": [
+        "A user calls, upset because their computer froze during a meeting. Listen first, let them finish, then ask what they were doing when it froze. Stay calm and tell them what you are checking.",
+        "A user reports an error you have never seen. Do not guess. Reproduce the problem, check the knowledge base and the logs, and if you are stuck, escalate with notes about everything you tried.",
+        "You fix a printer problem. Before you close the ticket, ask the user to print a test page themselves, then write down the cause and the fix in the ticket.",
+        "The same problem comes up for the third time this week. Write it up clearly: the steps to reproduce it, what you found, and what fixed it, so the team can spot the pattern.",
+        "You need to change a setting on a live server. Stop. Test it in the test environment first, and keep a way to undo the change."
+      ],
+      "quiz": [
+        {
+          "q": "A user reports a problem. What is the best first step?",
+          "options": [
+            "Restart the server right away",
+            "Listen carefully, then ask what they were doing and what happened instead",
+            "Tell them to call back later",
+            "Reinstall the operating system"
+          ],
+          "answer": 1,
+          "explanation": "Listen first, then ask good questions: what were you trying to do, what happened instead, and when did it start? That narrows the problem down fast."
+        },
+        {
+          "q": "What three questions does a reproduction case answer?",
+          "options": [
+            "Who, when and why",
+            "What steps did you take, what is the bad result, and what is the expected result",
+            "What computer, what password, what time",
+            "How old is the computer, who bought it, what does it cost"
+          ],
+          "answer": 1,
+          "explanation": "A reproduction case answers: what steps led here, what is the unexpected result, and what should have happened instead. Then you retrace those steps after the fix to check it worked."
+        },
+        {
+          "q": "Where should you reproduce a problem and test a fix?",
+          "options": [
+            "On the live system, so it is realistic",
+            "In a test environment, never on the live (production) system",
+            "On the user's own computer while they watch",
+            "On any computer that is free"
+          ],
+          "answer": 1,
+          "explanation": "Always reproduce and test in a test environment. The live system is what real users depend on, so a mistake there hurts everyone."
+        },
+        {
+          "q": "According to the notes, what two skills are critical for arriving at a good solution for your users?",
+          "options": [
+            "Typing speed and memory",
+            "Troubleshooting and customer service",
+            "Programming and design",
+            "Sales and marketing"
+          ],
+          "answer": 1,
+          "explanation": "The notes name two skills: troubleshooting (asking questions, isolating the problem, reading logs) and customer service (empathy, tone, handling difficult situations)."
+        },
+        {
+          "q": "A user is upset and frustrated. What should you do first?",
+          "options": [
+            "Argue that it is not your fault",
+            "Listen, show you understand, stay calm, and explain what you are doing to fix it",
+            "Hang up and call back later",
+            "Tell them to read the manual"
+          ],
+          "answer": 1,
+          "explanation": "Listen first and show empathy: their work is blocked and that is stressful. Stay calm, explain what you are doing, and say when you will update them."
+        },
+        {
+          "q": "You do not know how to fix a problem. What is the right thing to do?",
+          "options": [
+            "Guess and hope it works",
+            "Try the simple checks, search the knowledge base and logs, ask a colleague, or escalate with clear notes",
+            "Close the ticket and say it is fixed",
+            "Tell the user nobody can fix it"
+          ],
+          "answer": 1,
+          "explanation": "Never guess. Check the simple things, search the knowledge base, read the logs, ask for help, and if you pass it on, include notes about everything you already tried."
+        },
+        {
+          "q": "Why is it important to document what you did in a ticket?",
+          "options": [
+            "It is not important at all",
+            "So the next person does not start from zero, and the team can spot patterns and learn from it",
+            "Only so your manager can check on you",
+            "So the user can fix it themselves next time"
+          ],
+          "answer": 1,
+          "explanation": "Good notes help the next person with the same problem, and they are the raw material for a post-mortem. Write steps down as you go, not from memory later."
+        },
+        {
+          "q": "What does 'think before you type' mean when you have administrator rights?",
+          "options": [
+            "Type as fast as you can",
+            "Slow down and double-check, because an admin mistake, like deleting the wrong files or rebooting the wrong machine, has bigger consequences",
+            "Never use the keyboard",
+            "Only type when nobody is watching"
+          ],
+          "answer": 1,
+          "explanation": "With admin power your actions have much bigger consequences than a normal user's. Mistakes like deleting the wrong files or rebooting the wrong machine happen when you rush."
+        },
+        {
+          "q": "What is a post-mortem?",
+          "options": [
+            "A type of backup",
+            "A report written after an incident, with what happened, why, how it was fixed, and how to stop it happening again",
+            "A password reset",
+            "A new computer setup"
+          ],
+          "answer": 1,
+          "explanation": "A post-mortem documents the summary, timeline, root cause, fix, and actions to prevent the same problem. It is how a team learns from mistakes."
+        },
+        {
+          "q": "After you apply a fix, what should you do before you call the job done?",
+          "options": [
+            "Close the ticket immediately",
+            "Retrace the same steps that caused the problem and check the expected result happens now, ideally with the user testing it",
+            "Restart your own computer",
+            "Delete your notes"
+          ],
+          "answer": 1,
+          "explanation": "Retrace the steps that led to the bad result. If the expected result happens now, the fix worked. Test it with the user when you can."
+        }
+      ]
+    },
+    {
+      "id": "it-security-basics",
+      "title": "IT Security Basics",
+      "icon": "🔒",
+      "short": "Passwords, phishing, malware and MFA: keeping users and accounts safe.",
+      "summary": "Security is not a separate team you hand problems to. As a support rep you are often the first person to hear about a suspicious email, a locked account or a strange pop-up. Your job is to protect accounts with strong, unique passwords and multi-factor authentication, spot phishing and malware early, and never share or reset a password without first checking who you are talking to. Think in layers: even if one layer fails, for example a password is stolen, the next layer should still stop the attacker.",
+      "topics": [
+        {
+          "title": "Strong passwords and passphrases",
+          "description": "Use a long password that is at least 12 characters, or a passphrase made of 4 or more random words, at least 15 characters long. Use a different password for every account, so one stolen password does not open everything. Never share a password by email, chat or over the phone, and never put a password in a ticket comment."
+        },
+        {
+          "title": "Multi-factor authentication (MFA)",
+          "description": "MFA means proving who you are with two or more different kinds of proof: something you know (a password), something you have (a phone or security key), or something you are (a fingerprint or face). A stolen password alone is then not enough to sign in. Turn MFA on wherever you can, and use a passkey or security key where it is offered, because it is stronger than a code sent by text."
+        },
+        {
+          "title": "Phishing, vishing and smishing",
+          "description": "Phishing is a fake email, text, call or website pretending to be someone trusted, like a bank, a boss or IT, to trick a person into giving up a password or clicking a bad link. The same trick by voice call is called vishing, and by text message is called smishing. Warning signs: urgency, a threat that an account will be deleted, a link that does not match the real website, and a request for a password or MFA code."
+        },
+        {
+          "title": "A real warning from Canada (October 2026)",
+          "description": "In October 2026 the Canadian Centre for Cyber Security warned about fake 'IT help desk' phone calls targeting Canadian organisations (alert AL26-028). Callers pretended to help with a 'passkey migration' and sent people to a fake sign-in page that stole their password and MFA code. The rule you teach users: if you get an unexpected IT call, hang up, call IT back on a number you already know, and never trust caller ID. Never give a password or MFA code to an unexpected caller."
+        },
+        {
+          "title": "Malware: what to do when a computer is infected",
+          "description": "Malware is harmful software. Ransomware locks files until you pay, a Trojan hides inside a normal-looking program, spyware secretly watches what you type, and a rootkit hides deep in the system. If a computer may be infected, disconnect it from the network so the malware cannot spread, do not let the user keep working on it, run the company's antivirus or endpoint tool, and escalate to the security team with the ticket, the time it started, and what the user clicked."
+        },
+        {
+          "title": "Social engineering and the three security questions",
+          "description": "Social engineering is tricking a person, rather than hacking a computer, to get access, for example calling the help desk pretending to be a manager who urgently needs a password reset. Always verify identity first. Security is built on three questions, called AAA: authentication (who are you?), authorization (what are you allowed to do?), and accounting (what did you do, in the log?)."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Phishing",
+          "definition": "A fake email, text, call or website pretending to be someone trusted, to trick a person into giving up a password or clicking a bad link. The same trick by voice call is vishing, and by text message is smishing."
+        },
+        {
+          "term": "Malware",
+          "definition": "Short for malicious software: any program designed to harm a computer or steal data. Common types are ransomware, Trojans, spyware and rootkits."
+        },
+        {
+          "term": "Multi-factor authentication (MFA)",
+          "definition": "Proving who you are with two or more different kinds of proof: something you know (password), something you have (phone or security key), or something you are (fingerprint or face)."
+        },
+        {
+          "term": "Passkey",
+          "definition": "A modern sign-in method, for example a device passkey or a FIDO2 security key, that only works with the real website, so a fake sign-in page gets nothing useful. Stronger than a code sent by text."
+        },
+        {
+          "term": "AAA",
+          "definition": "Authentication, Authorization, Accounting. The three security questions: who are you, what are you allowed to do, and what did you do (the log)?"
+        },
+        {
+          "term": "Social engineering",
+          "definition": "Tricking a person, rather than hacking a computer, to get access, for example calling the help desk pretending to be a manager who urgently needs a password reset."
+        }
+      ],
+      "onTheJob": [
+        "A user forwards an email that looks like Microsoft 365 saying 'Your password expires today, click here.' Do not click the link. Check the sender address and hover over the link to see where it really goes, report it with the email client's 'Report phishing' button, and tell the user to delete it. If they already entered a password, reset it and check MFA right away.",
+        "A staff member gets a phone call from someone claiming to be the help desk, warning about a 'passkey migration.' Your rule: hang up, call IT back on a number you already know, and never give a password or MFA code to an unexpected caller.",
+        "A user says their computer is slow, pop-ups keep appearing, and files have strange names. Disconnect it from the network, run the company's antivirus tool, do not let the user keep working on it, and escalate to the security team with the time it started and what the user clicked."
+      ],
+      "quiz": [
+        {
+          "q": "A user gets an email from 'IT Support' asking them to click a link and enter their password because their account will be deleted in 1 hour. What is the safest first step?",
+          "options": [
+            "Click the link quickly so the account is not deleted.",
+            "Forward the email to five co-workers to warn them.",
+            "Do not click the link; report it as phishing and check the sender address, or verify through a known IT channel.",
+            "Reply asking if the email is real."
+          ],
+          "answer": 2,
+          "explanation": "Urgency plus a link asking for a password is the classic phishing pattern. Real IT will never ask for a password by email. Reporting it protects everyone else too."
+        },
+        {
+          "q": "Why is MFA (for example, password plus an authenticator app) safer than a password alone?",
+          "options": [
+            "It makes the password longer.",
+            "An attacker who steals the password still needs the second factor (the phone or app), so sign-in fails.",
+            "It means you never need a password again.",
+            "It stops all viruses."
+          ],
+          "answer": 1,
+          "explanation": "MFA adds a second, different kind of proof. Note the limit: ordinary codes can still be relayed by a fake sign-in page, which is why passkeys and security keys are stronger."
+        },
+        {
+          "q": "A caller says they are a senior manager, sounds urgent, and asks you to reset a user's password and read the temporary password out over the phone. What should you do?",
+          "options": [
+            "Reset it immediately, managers outrank the rules.",
+            "Verify the caller's identity through your team's approved process first, and share the temporary password only through a secure channel.",
+            "Email the temporary password to the whole team.",
+            "Give them your own admin password instead."
+          ],
+          "answer": 1,
+          "explanation": "This is social engineering. Always verify identity before touching an account, and never share passwords in the open."
+        }
+      ]
+    },
+    {
+      "id": "ticketing-sla",
+      "title": "Tickets, Priority & SLA",
+      "icon": "🎫",
+      "short": "How the ticket queue works, what gets fixed first, and what SLA means.",
+      "summary": "A ticket is the written record of a problem or request, from the moment a user reports it until it is fixed and closed. Every ticket moves through the same steps: create, triage (decide how urgent it is), assign, work on it, and close it with notes, so nothing is forgotten and the next technician can pick it up. Priority and SLA (Service Level Agreement) tell you how fast each ticket must be answered: a company-wide outage comes before one person's printer question, and the clock is part of the job, not an afterthought.",
+      "topics": [
+        {
+          "title": "Incident or service request?",
+          "description": "An incident is something broken that needs restoring, for example the Wi-Fi is down. A service request is asking for something new, for example a new laptop, a new account or a software install. The workflow is similar, but the goal is different, and mixing them up makes reporting and SLAs meaningless."
+        },
+        {
+          "title": "Triage: sorting the queue",
+          "description": "Triage is the first sorting step: read the ticket, check what is affected and how many people, set the category and priority, and send it to the right queue or person. Write down what the user was doing, what happened instead, when it started, what changed, the error message, and the device name or asset tag, plus every step you tried."
+        },
+        {
+          "title": "Priority P1 to P4",
+          "description": "Priority is how quickly a ticket must be handled, based on impact and urgency. P1 is critical, P4 is low. Priority is not the same as severity: severity is how bad the problem is; priority also weighs business need and whether a workaround exists."
+        },
+        {
+          "title": "SLA: the promised times (example only)",
+          "description": "SLA means Service Level Agreement: the promised response and resolution times for each priority. Two clocks matter: response time (first real reply and work starts) and resolution time (fixed, or a workaround is in place). Example, every employer sets its own numbers: P1 Critical, for example a company-wide network outage, first response 15 to 30 minutes, fix within 4 hours; P2 High, for example a department cannot open a business app, 1 hour and 8 hours; P3 Medium, for example cannot print to one printer but can use another, 4 hours and 2 business days; P4 Low, for example install an approved app, 1 business day and 5 business days. Always follow your employer's SLA, not this example."
+        },
+        {
+          "title": "Escalation: passing it up early",
+          "description": "Escalation means passing a ticket up to a more experienced team (Tier 2 or 3) or a manager when it is too hard, needs special access, or is about to miss its SLA. Escalate before the SLA clock runs out, not after. Never close a ticket or change its priority just to hide a miss."
+        },
+        {
+          "title": "The knowledge base",
+          "description": "A knowledge base is a set of short, searchable how-to articles written from solved tickets, so the next person with the same problem can fix it faster, or fix it themselves. When you solve something new, write it up clearly for the next person."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Incident",
+          "definition": "Something broken that needs restoring, for example the Wi-Fi is down or an app will not open."
+        },
+        {
+          "term": "Service request",
+          "definition": "Asking for something new, for example a new laptop, a new account or a software install."
+        },
+        {
+          "term": "Triage",
+          "definition": "The first sorting step: read a ticket, check what is affected and how many people, set the category and priority, and send it to the right queue or person."
+        },
+        {
+          "term": "Priority (P1-P4)",
+          "definition": "How quickly a ticket must be handled, based on impact and urgency. P1 is critical, P4 is low."
+        },
+        {
+          "term": "SLA",
+          "definition": "Service Level Agreement. The promised response and resolution times for each priority, agreed with the business or customer."
+        },
+        {
+          "term": "Response time and resolution time",
+          "definition": "Response time is when the first real reply and work starts. Resolution time is when the problem is fixed, or a workaround is in place."
+        }
+      ],
+      "onTheJob": [
+        "In the morning the queue has 30 tickets. You handle first the P1, 'whole office Wi-Fi is down', then a P2, 'the sales team's shared drive is not opening', and leave a P4, 'can I get a dark-mode setting changed?', for later. You update each ticket so users can see it is being worked on.",
+        "A user writes 'computer broken.' You ask what exactly happens, when it started, what changed, and what the error message is. You record the answers, the device name, and every step you tried, so if you escalate, Tier 2 can start from your notes instead of asking the user everything again.",
+        "A P2 ticket has had no update for 3 hours. You post a status update ('still waiting on the vendor, expected by 2 p.m.'), and if you cannot fix it, you escalate before the SLA clock runs out."
+      ],
+      "quiz": [
+        {
+          "q": "What is the difference between an incident and a service request?",
+          "options": [
+            "There is no difference.",
+            "An incident is something broken that needs restoring; a service request is asking for something new (an account, software, equipment).",
+            "Incidents are always P1 and requests are always P4.",
+            "Only managers can open incidents."
+          ],
+          "answer": 1,
+          "explanation": "The workflow is similar, but the goal differs: restore a broken service versus fulfil a request. Mixing them up makes reporting and SLAs meaningless."
+        },
+        {
+          "q": "The whole office loses internet (P1) and one user asks for a new mouse (P4). Which do you work on first, and why?",
+          "options": [
+            "The mouse, it is quicker to close.",
+            "The outage, it has the highest impact and the tightest SLA, even though it arrived later.",
+            "Whichever ticket number is lower.",
+            "Neither, wait for a manager."
+          ],
+          "answer": 1,
+          "explanation": "Priority is decided by impact and urgency, not by arrival order or by what is easiest. That is the whole point of triage."
+        },
+        {
+          "q": "A ticket is about to miss its SLA and you still cannot fix it. What is the best action?",
+          "options": [
+            "Close the ticket so the SLA clock stops.",
+            "Say nothing and hope nobody notices.",
+            "Update the user honestly and escalate to Tier 2 or a senior technician before the deadline.",
+            "Change the priority to P4."
+          ],
+          "answer": 2,
+          "explanation": "Closing or downgrading a ticket to hide a miss is dishonest and breaks trust. Escalating early is exactly what the process is for."
+        }
+      ]
+    },
+    {
+      "id": "customer-service",
+      "title": "Customer Service & Communication",
+      "icon": "💬",
+      "short": "Listening, plain language, honest expectations, and calming a tense call.",
+      "summary": "People call the help desk because something they need is not working, so they are often frustrated before you say a word. Your technical fix will fail if the user does not understand it, does not trust you, or feels ignored. The core skills are simple and learnable: listen fully before you solve, use plain language instead of jargon, say what you will do and when, and follow up after the fix. Employers hire for this as much as for technical knowledge.",
+      "topics": [
+        {
+          "title": "Active listening",
+          "description": "Give the user your full attention, do not interrupt, and then repeat their problem back in your own words ('So your laptop turns on, but Wi-Fi shows No internet, is that right?') to confirm you understood. Interrupting risks solving the wrong problem."
+        },
+        {
+          "title": "Plain language, no jargon",
+          "description": "Explain in everyday words. Say 'the program that connects you to the printer' before you say 'print spooler', and check the user followed each step. Good support translates the technical cause into everyday words and offers to guide the user, without talking down to them."
+        },
+        {
+          "title": "Setting honest expectations",
+          "description": "Tell the user honestly what will happen next and when: what you can do, what you cannot do, and when you will update them, then do it. If you do not know, say so, and say when you will come back with an answer."
+        },
+        {
+          "title": "De-escalation",
+          "description": "Calming a tense conversation: stay calm, do not argue or blame, let the person finish, acknowledge the frustration, and move the focus to the next step. Empathy means showing you understand how the problem feels, not just what it is, and it is not the same as agreeing the problem is someone's fault."
+        },
+        {
+          "title": "Follow-up: closing the loop",
+          "description": "Check after a fix that it actually worked for the user, and write clear notes so anyone else can see what was done. If the same problem comes back, do not say 'I already fixed that.' Ask what changed, re-check, and update the knowledge base so the next agent checks the real cause first."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Active listening",
+          "definition": "Giving the user your full attention, not interrupting, then repeating their problem back in your own words to confirm you understood it."
+        },
+        {
+          "term": "Plain language",
+          "definition": "Explaining in everyday words instead of technical jargon, and checking the user followed each step."
+        },
+        {
+          "term": "Setting expectations",
+          "definition": "Telling the user honestly what will happen next and when: what you can do, what you cannot do, and when you will update them."
+        },
+        {
+          "term": "De-escalation",
+          "definition": "Calming a tense conversation: stay calm, do not argue or blame, let the person finish, acknowledge the frustration, and move the focus to the next step."
+        },
+        {
+          "term": "Follow-up",
+          "definition": "Checking after a fix that it actually worked for the user, and writing clear notes so anyone else can see what was done."
+        }
+      ],
+      "onTheJob": [
+        "A user is shouting because their presentation file will not open 10 minutes before a meeting. You stay calm, say 'I can hear this is urgent, let's get your file open,' ask one question at a time, and give them a quick workaround (open the copy from OneDrive, or email it to yourself) while you fix the original.",
+        "Instead of 'Run ipconfig /flushdns in an elevated prompt,' you say: 'Click the Start button, type C-M-D, right-click Command Prompt, choose Run as administrator, then type exactly this,' and you wait while they read back what they see on screen.",
+        "You fixed the Wi-Fi yesterday, but the user says it is broken again. You do not say 'I already fixed that.' You ask what changed, re-check, find the VPN was the real cause, document it, and update the knowledge base so the next agent checks the VPN first."
+      ],
+      "quiz": [
+        {
+          "q": "A user is describing a problem in a rush and you already think you know the answer. What should you do?",
+          "options": [
+            "Interrupt with the fix, it saves time.",
+            "Let them finish, then paraphrase the problem back to confirm you understood it.",
+            "Ask them to send an email instead.",
+            "Tell them the problem is probably their fault."
+          ],
+          "answer": 1,
+          "explanation": "Interrupting risks solving the wrong problem. Paraphrasing catches misunderstandings early and makes the user feel heard."
+        },
+        {
+          "q": "Which sentence is the best example of plain language for a non-technical user?",
+          "options": [
+            "Your DNS resolver cache is stale; flush it.",
+            "Your computer is remembering an old address for that website. We'll clear that memory so it looks it up fresh, I'll walk you through it.",
+            "It's a Layer 3 issue, escalate to Tier 2.",
+            "Have you tried turning it off and on again? (said sarcastically)"
+          ],
+          "answer": 1,
+          "explanation": "Good support translates the technical cause into everyday words and offers to guide the user, without talking down to them."
+        },
+        {
+          "q": "A user is angry and says the help desk 'never fixes anything.' What is the best response?",
+          "options": [
+            "That's not true, we fix hundreds of tickets.",
+            "Stay calm, acknowledge the frustration, and focus on the next step: 'I'm sorry this has been frustrating. Let's look at what's happening now and I'll update you by 3 p.m.'",
+            "Hang up and escalate the ticket silently.",
+            "Blame the user's department."
+          ],
+          "answer": 1,
+          "explanation": "Arguing or blaming makes it worse. Empathy plus a clear next step and a time for an update rebuilds trust."
+        }
+      ]
+    },
+    {
+      "id": "remote-support",
+      "title": "Remote Support Basics",
+      "icon": "🖥️",
+      "short": "Fixing a computer you cannot touch: consent first, approved tool only.",
+      "summary": "Remote support means fixing a computer you are not sitting in front of, by seeing and sometimes controlling its screen over the internet. The user must agree first, and you must use only the tool your employer approves, usually a built-in tool such as Microsoft Quick Assist or Remote Desktop, or an approved app such as TeamViewer or AnyDesk. Good remote support is careful support: confirm who the user is, explain what you are about to do, narrate as you work, and end the session cleanly and log what you did.",
+      "topics": [
+        {
+          "title": "Consent and verification first",
+          "description": "A real support session always starts from a ticket, a known number, or a request the user made, never from an unexpected call. Confirm the user's identity and the ticket, explain what you will do, and get their agreement. The user knows who you are and can end the session at any time. Never ask for or use a user's password."
+        },
+        {
+          "title": "Quick Assist: guiding a user who is sitting there",
+          "description": "Quick Assist is Microsoft's built-in Windows 10 and 11 help tool. The helper gives the user a 6-digit code, the user enters it and approves screen sharing, then approves full control separately. No install is needed, and every session is one-off. Use it when you need to show a user where to click."
+        },
+        {
+          "title": "Remote Desktop (RDP): for machines nobody is sitting at",
+          "description": "Remote Desktop is Microsoft's protocol for connecting to another Windows computer and using it as if you were there. Unlike Quick Assist, it locks the other person's screen and starts your own session. Use it for servers, or your own desk PC, not for guiding a user who is sitting at their computer."
+        },
+        {
+          "title": "Unattended access and VPN",
+          "description": "Unattended access means remote access to a computer when nobody is sitting at it, for example a server overnight. It needs pre-installed, approved software and strong credentials, never set it up casually. A VPN is an encrypted tunnel that lets a remote worker safely reach the office network, and many remote-support tools only work once the user is on the VPN. 'Internet works, office resources don't' is the classic VPN-not-connected symptom."
+        },
+        {
+          "title": "Unsolicited remote-access calls are a scam",
+          "description": "No real company phones out of the blue and asks a user to install remote-access software. If a user says 'Microsoft called me and asked me to install AnyDesk,' tell them to stop, disconnect, and report it. That is also why you always identify yourself through the ticket first."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Remote session",
+          "definition": "A live connection that lets the technician see, and with permission control, the user's screen from another location."
+        },
+        {
+          "term": "Quick Assist",
+          "definition": "Microsoft's built-in Windows 10/11 help tool. The helper gives a 6-digit code, the user enters it and approves screen sharing, then approves full control separately."
+        },
+        {
+          "term": "Remote Desktop (RDP)",
+          "definition": "Microsoft's protocol for connecting to another Windows computer and using it as if you were there. It locks the other person's screen, so use it for servers, not for guiding a user."
+        },
+        {
+          "term": "Unattended access",
+          "definition": "Remote access to a computer when nobody is sitting at it, for example a server overnight. It needs pre-installed, approved software and strong credentials."
+        },
+        {
+          "term": "VPN",
+          "definition": "Virtual Private Network. An encrypted tunnel that lets a remote worker safely reach the office network."
+        },
+        {
+          "term": "Consent",
+          "definition": "The user agrees to the session, knows who you are, and can end it at any time."
+        }
+      ],
+      "onTheJob": [
+        "A user working from home cannot open Outlook. You create a ticket, phone them on the number in the ticket, start Quick Assist, read them the 6-digit code, ask them to share their screen, and narrate: 'I'm going to open Settings, you can watch everything I do, and you can stop the session any time.'",
+        "You need to restart a print server at 7 p.m. when nobody is there, so RDP is right. You need to show a user where to click in Excel, so RDP is wrong (it would lock their screen) and Quick Assist is right.",
+        "A user says 'Microsoft called me and asked me to install AnyDesk.' You tell them to stop, disconnect, and report it: no real company phones out of the blue and asks a user to install remote-access software."
+      ],
+      "quiz": [
+        {
+          "q": "Which tool is best for guiding a user who is sitting at their Windows PC while you help?",
+          "options": [
+            "Remote Desktop (RDP), because it locks their screen.",
+            "Quick Assist, because the user stays present, watches, and approves each step.",
+            "Unattended access, so you can return later without them.",
+            "Any tool a caller on the phone tells you to download."
+          ],
+          "answer": 1,
+          "explanation": "For guided help, the user must see and approve what happens. RDP is for machines nobody is sitting at."
+        },
+        {
+          "q": "Before starting a remote session, what must you always do?",
+          "options": [
+            "Start controlling the mouse immediately to save time.",
+            "Confirm the user's identity and the ticket, explain what you will do, and get their agreement.",
+            "Ask for the user's password so you can sign in as them.",
+            "Close all their programs without asking."
+          ],
+          "answer": 1,
+          "explanation": "Consent and verification protect both the user and you. Never ask for or use a user's password, reset it properly instead."
+        },
+        {
+          "q": "A user cannot connect to the office file server from home, but the internet works. What should you check first?",
+          "options": [
+            "Reinstall Windows.",
+            "Whether they are connected to the VPN, and whether the VPN shows as connected.",
+            "Buy a new laptop.",
+            "Tell them to come into the office."
+          ],
+          "answer": 1,
+          "explanation": "Office resources usually sit behind the VPN. 'Internet works, office resources don't' is the classic VPN-not-connected symptom, check that before deeper network tests."
+        }
+      ]
+    },
+    {
+      "id": "accounts-password-resets",
+      "title": "Accounts & Password Resets",
+      "icon": "👤",
+      "short": "The most common ticket: 'I can't sign in.' Verify first, then reset safely.",
+      "summary": "Active Directory (AD) is Microsoft's system for managing who can sign in to a company's Windows network and what they can access. Most companies also use its cloud equivalent, Microsoft Entra ID (formerly Azure AD), for Microsoft 365. As a support rep, your most common AD job is helping someone who cannot sign in: check the account is not locked, reset the password safely, and make the user choose a new password at next sign-in. The golden rule is to verify the person first: a password reset given to the wrong person hands over the whole account.",
+      "topics": [
+        {
+          "title": "Active Directory and Entra ID",
+          "description": "Active Directory (AD) is the directory service on Windows Server that stores user accounts, computers and groups for a company network, called a domain, for example company.local. One sign-in then works on office PCs, file shares and printers. Microsoft Entra ID, formerly Azure AD, is Microsoft's cloud directory for Microsoft 365 and Azure. Many employers manage accounts there, or sync AD to Entra ID."
+        },
+        {
+          "title": "Groups, OUs and delegation",
+          "description": "An Organizational Unit (OU) is a folder inside AD that groups users or computers, for example 'Sales' or 'Toronto Office', so policies and permissions can be applied to a whole group at once. A group is a named set of users, for example 'HelpDesk', that can be given a specific right, such as resetting passwords in one OU, without making everyone a full administrator. By default only Domain Admins and Account Operators can reset other people's passwords. If you do not have the right, escalate, do not borrow someone else's admin account."
+        },
+        {
+          "title": "Locked out or forgotten password?",
+          "description": "An account lockout means AD temporarily locks an account after too many wrong password attempts. It looks like a forgotten password, but the fix is to unlock the account, not just to reset the password. Always check for a lockout first."
+        },
+        {
+          "title": "The safe reset order",
+          "description": "1. Verify the person's identity using your team's approved process. 2. Check whether the account is locked, and unlock it if it is. 3. Reset the password to a temporary password. 4. Set 'User must change password at next logon' AFTER the reset, because resetting clears that flag. 5. Ask the user to sign in and change it, and confirm it works. 6. Record what you did in the ticket. Share the temporary password securely, by phone, in person, or the approved channel, never in a ticket comment or open chat."
+        },
+        {
+          "title": "The same job in PowerShell (reference only)",
+          "description": "In Active Directory Users and Computers (dsa.msc), find the user, right-click, choose Reset Password, type the temporary password twice, leave 'User must change password at next logon' ticked, and tick 'Unlock the user's account' if it is locked. In PowerShell, the same steps are: Unlock-ADAccount -Identity msantos, then Set-ADAccountPassword -Identity msantos -Reset -NewPassword (ConvertTo-SecureString 'Temp!2026' -AsPlainText -Force), then Set-ADUser -Identity msantos -ChangePasswordAtLogon $true. Only use PowerShell once you are allowed to, and practise on a test account first."
+        },
+        {
+          "title": "New starters and leavers",
+          "description": "A new employee needs an account created in the right OU with the right groups, so they get the right email, drives and apps, on their start date. A leaver's account must be disabled promptly, their MFA methods removed, and their access reviewed. Do not just delete the account on day one, or you may lose their files and audit trail."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Active Directory (AD)",
+          "definition": "Microsoft's directory service on Windows Server that stores user accounts, computers and groups for a company network, called a domain. One sign-in then works on office PCs, file shares and printers."
+        },
+        {
+          "term": "Microsoft Entra ID",
+          "definition": "Microsoft's cloud directory for Microsoft 365 and Azure, formerly called Azure AD. Many employers manage accounts here, or sync AD to Entra ID."
+        },
+        {
+          "term": "Organizational Unit (OU)",
+          "definition": "A folder inside AD that groups users or computers, for example 'Sales', so policies and permissions can be applied to a whole group at once."
+        },
+        {
+          "term": "Group / delegation",
+          "definition": "A named set of users given a specific right, such as resetting passwords in one OU, without making everyone a full administrator."
+        },
+        {
+          "term": "Account lockout",
+          "definition": "AD temporarily locks an account after too many wrong password attempts. It looks like a forgotten password, but the fix is to unlock the account."
+        },
+        {
+          "term": "Temporary password",
+          "definition": "A short-lived password you set for a user, which they must replace with their own password the first time they sign in."
+        }
+      ],
+      "onTheJob": [
+        "Monday morning reset: open Active Directory Users and Computers (dsa.msc), find the user, right-click, choose Reset Password, type the temporary password twice, leave 'User must change password at next logon' ticked, tick 'Unlock the user's account' if it is locked, click OK, then ask the user to sign in and change it, and write the ticket up.",
+        "A user says 'my password doesn't work.' Before resetting it, verify who they are using your team's approved process, and check whether the account is locked out. A reset without identity verification is a security hole.",
+        "A new starter needs an account in the right OU with the right groups, so they get the right email, drives and apps. A leaver's account must be disabled promptly and their MFA methods removed."
+      ],
+      "quiz": [
+        {
+          "q": "A user says 'my password doesn't work.' Before resetting it, what should you check and do first?",
+          "options": [
+            "Reset it immediately, speed matters most.",
+            "Verify the person's identity using your team's approved process, and check whether the account is locked out.",
+            "Ask them to email you their old password.",
+            "Give them a colleague's password."
+          ],
+          "answer": 1,
+          "explanation": "A reset without identity verification is a security hole. A lockout is also a different problem from a forgotten password."
+        },
+        {
+          "q": "In PowerShell, why do you run Set-ADUser -ChangePasswordAtLogon $true AFTER Set-ADAccountPassword?",
+          "options": [
+            "Because the command only works on Mondays.",
+            "Because resetting the password clears the 'must change' flag, so setting it first would have no effect.",
+            "Because the order does not matter at all.",
+            "Because ADUC does it the other way."
+          ],
+          "answer": 1,
+          "explanation": "This is the step most beginners miss. In the graphical tool the order is handled for you, in PowerShell you must do it yourself."
+        },
+        {
+          "q": "Who is normally allowed to reset another user's Active Directory password?",
+          "options": [
+            "Any user in the company.",
+            "Only members of Domain Admins or Account Operators, or a group given that right by delegation for a specific OU.",
+            "Anyone who knows the user's username.",
+            "Only the user themselves, never IT."
+          ],
+          "answer": 1,
+          "explanation": "Password-reset rights are delegated deliberately. If you do not have the right, escalate, do not borrow someone else's admin account."
+        }
+      ]
+    },
+    {
+      "id": "printers-peripherals",
+      "title": "Printers & Peripherals",
+      "icon": "🖨️",
+      "short": "Printers, monitors, keyboards and headsets: isolate the layer, check the simple cause first.",
+      "summary": "Printers cause a lot of help-desk tickets because they combine software (drivers and the print queue), the network, and moving mechanical parts. The trick is to isolate the layers one at a time: if a test page prints fine, the printer and driver work and the problem is in the application; if nothing prints, check the queue, the cable or Wi-Fi, and the printer itself. The same 'isolate the layer' habit works for monitors, keyboards, mice, headsets and docking stations: check the simplest, cheapest cause first.",
+      "topics": [
+        {
+          "title": "The test page: your best first check",
+          "description": "A test page is a page printed from Windows printer settings, or from the printer's own menu, to test the printer and driver without involving Word, a browser or any other app. If the test page prints perfectly but a Word document prints garbled characters, the problem is in Word or its document settings, not the printer itself."
+        },
+        {
+          "title": "The print spooler and the queue",
+          "description": "The print spooler is the Windows service that holds print jobs in line before sending them to the printer. One corrupt job can jam the whole queue so nothing prints. To fix a stuck queue, cancel the stuck job first. If the queue is still frozen, restart the spooler as an administrator: run 'net stop spooler', delete the files in C:\\Windows\\System32\\spool\\PRINTERS\\, then run 'net start spooler'. Then print a Windows test page."
+        },
+        {
+          "title": "Laser printers: toner, drum and fuser",
+          "description": "Toner is the powder that forms the image. The photosensitive drum carries the image to the paper. The fuser melts the toner onto the paper with heat (about 180 to 200 degrees C) and pressure. A vertical line down every page usually means a scratched drum, replace the drum or cartridge. Toner that smears when you touch the page means the fuser is not heating, replace the fuser. A faint 'ghost' of an earlier page means the drum is not being cleaned properly. Faded or blank pages usually mean low or empty toner. Caution: a fuser is very hot, let it cool and follow the manufacturer's guide."
+        },
+        {
+          "title": "Inkjet printers: print heads and ink",
+          "description": "In an inkjet printer, the print head sprays ink onto the page. Clogged nozzles cause streaks or missing colours. Cleaning and alignment utilities in the printer software usually fix this."
+        },
+        {
+          "title": "Peripherals: monitors, headsets and docking stations",
+          "description": "A peripheral is any device connected to a computer: monitor, keyboard, mouse, headset, webcam, docking station, external drive. Most peripheral faults are cable, port, driver or power problems. A monitor showing 'No signal': check the cable is seated, try another port or cable, and check the monitor's input source before replacing anything. A USB headset not detected: try another USB port, check it appears in Sound settings, and check the app's own audio device setting, the app may be using the laptop speakers."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Printer driver",
+          "definition": "The software that translates a document into instructions a specific printer model understands. A wrong or corrupt driver is a common cause of garbled or missing output."
+        },
+        {
+          "term": "Print spooler / print queue",
+          "definition": "The Windows service that holds print jobs in line before sending them to the printer. One corrupt job can jam the whole queue so nothing prints."
+        },
+        {
+          "term": "Test page",
+          "definition": "A page printed from Windows printer settings, or from the printer's own menu, to test the printer and driver without involving any other app."
+        },
+        {
+          "term": "Toner / drum / fuser",
+          "definition": "Laser printer parts: toner is the powder that forms the image, the drum carries the image to the paper, and the fuser melts the toner onto the paper with heat and pressure."
+        },
+        {
+          "term": "Print head / ink cartridge",
+          "definition": "The part of an inkjet printer that sprays ink onto the page. Clogged nozzles cause streaks or missing colours."
+        },
+        {
+          "term": "Peripheral",
+          "definition": "Any device connected to a computer: monitor, keyboard, mouse, headset, webcam, docking station, external drive."
+        }
+      ],
+      "onTheJob": [
+        "Nothing prints and jobs pile up: check the queue first, is one job stuck at the top? Cancel it. If the queue is still frozen, restart the spooler and clear the stuck jobs from the spool folder, then test again.",
+        "Bad output tells you the faulty part: a vertical line down every page is a scratched drum, toner that smears when you touch the page is a fuser that is not heating, and faded pages are usually low toner.",
+        "'It worked yesterday': a monitor shows 'No signal', so check the cable is seated, try another port or cable, and check the monitor's input source before replacing anything."
+      ],
+      "quiz": [
+        {
+          "q": "A user can print a Windows test page perfectly, but their Word document prints garbled characters. What is the most likely cause?",
+          "options": [
+            "The printer is out of paper.",
+            "The problem is in Word or its document and driver settings, not the printer itself, the test page proved the printer and driver work.",
+            "The fuser is broken.",
+            "The network cable is unplugged."
+          ],
+          "answer": 1,
+          "explanation": "The test page isolates the layers. If it works, the printer and driver path is fine, so look at the application, the file, or the document's printer settings."
+        },
+        {
+          "q": "Toner smears and rubs off the page when you touch it. Which part is most likely failing?",
+          "options": [
+            "The ink cartridge.",
+            "The photosensitive drum.",
+            "The fuser, it is not heating enough to melt the toner onto the paper.",
+            "The paper tray."
+          ],
+          "answer": 2,
+          "explanation": "Fusing is the final step. If the toner is loose on the page, the fuser is not doing its job. Caution: a fuser is very hot, let it cool and follow the manufacturer's guide."
+        },
+        {
+          "q": "The print queue is stuck and no jobs will print. What is a correct fix?",
+          "options": [
+            "Keep sending the document again and again.",
+            "Restart the print spooler and clear the stuck jobs from the spool folder, then test again.",
+            "Delete the printer driver and buy a new printer.",
+            "Turn the printer off and on 10 times."
+          ],
+          "answer": 1,
+          "explanation": "One corrupt job can block the spooler. Clearing the queue and restarting the service removes the blockage; resending the same job usually just adds another stuck job."
+        }
+      ]
+    },
+    {
+      "id": "backup-recovery",
+      "title": "Backup, Recovery & Data Safety",
+      "icon": "💾",
+      "short": "Three copies, two kinds of storage, one off-site, and test the restore.",
+      "summary": "A backup is a copy of important data kept somewhere safe, so that when, not if, a laptop is stolen, a drive fails, a file is deleted by mistake, or ransomware encrypts everything, the work can be brought back. Backups only count if you can restore from them: an untested backup is a wish, not a plan. The simple rule to remember is 3-2-1: three copies, on two different kinds of storage, with one copy off-site. As a support rep you will check that backups ran, help users restore a deleted file, and remind them that syncing to OneDrive or Google Drive is helpful but is not, by itself, a full backup.",
+      "topics": [
+        {
+          "title": "The 3-2-1 rule",
+          "description": "Keep 3 copies of important data, on 2 different kinds of storage, with 1 copy off-site, for example the PC plus an external drive or NAS plus a cloud backup. Each part protects against a different failure: a corrupt copy, a dead device, and a fire, flood or theft that takes the whole building. A stronger form adds 1 immutable or offline copy, which ransomware cannot delete, and 0 errors on the last restore test."
+        },
+        {
+          "title": "Full, incremental and differential backups",
+          "description": "A full backup copies everything: slowest, but simplest to restore. An incremental backup copies only what changed since the last backup of any kind: smallest, but a restore needs the full backup plus every incremental, in order. A differential backup copies everything changed since the last full backup: a restore needs only the full backup plus the latest differential."
+        },
+        {
+          "title": "RPO and RTO: how much loss, and how fast back?",
+          "description": "RPO, Recovery Point Objective, is how much data, measured in time, the business can afford to lose. An RPO of 24 hours means a nightly backup is enough; an RPO of 15 minutes means backups must run far more often. RTO, Recovery Time Objective, is how quickly service must be back after a failure. Restoring 500 GB from the cloud can take hours, so if the RTO is 1 hour, a local copy is needed too."
+        },
+        {
+          "title": "Test the restore",
+          "description": "A restore means bringing data back from a backup. A test restore brings a file or a system back to a safe location and checks it opens, done regularly, before a real disaster. A backup can report 'successful' and still be corrupt or incomplete, so only a test restore proves the data can actually come back. Also check the backup report every morning: if a backup failed, log a ticket, re-run it, check disk space and the backup log, and note the risk in the ticket."
+        },
+        {
+          "title": "Sync is not a full backup",
+          "description": "Syncing to OneDrive or Google Drive is helpful, and those services keep file versions, so check version history first when a file is deleted or overwritten. But sync alone is not a full backup: if a file is deleted or encrypted on the computer, the sync can copy that change to the cloud too. You still need a separate backup, ideally with an offline or immutable copy."
+        }
+      ],
+      "terms": [
+        {
+          "term": "3-2-1 rule",
+          "definition": "Keep 3 copies of important data, on 2 different kinds of storage, with 1 copy off-site."
+        },
+        {
+          "term": "Incremental backup",
+          "definition": "A backup that copies only what changed since the last backup of any kind. Smallest, but a restore needs the full backup plus every incremental, in order."
+        },
+        {
+          "term": "Differential backup",
+          "definition": "A backup that copies everything changed since the last full backup. A restore needs only the full backup plus the latest differential."
+        },
+        {
+          "term": "RPO",
+          "definition": "Recovery Point Objective. How much data, measured in time, the business can afford to lose."
+        },
+        {
+          "term": "RTO",
+          "definition": "Recovery Time Objective. How quickly service must be back after a failure."
+        },
+        {
+          "term": "Restore test",
+          "definition": "Bringing data back from a backup to a safe location and checking it opens, done regularly before a real disaster."
+        }
+      ],
+      "onTheJob": [
+        "A user emptied the Recycle Bin and lost a report due tomorrow. Check the cloud backup or file-version history first, restore the latest version to a safe folder, confirm it opens, and tell the user to save it under a new name so the backup is not overwritten.",
+        "A user reports files with strange extensions and a ransom note. Tell them to stop working, disconnect the PC from the network, do not pay, and escalate immediately. Recovery comes from the clean, offline or immutable backup, which is why that extra copy matters.",
+        "Your morning task is to check last night's backup report. One server shows 'failed.' Do not ignore it: log a ticket, re-run the backup, check the disk space and the backup log for the error, and note the risk in the ticket."
+      ],
+      "quiz": [
+        {
+          "q": "What does the 3-2-1 backup rule mean?",
+          "options": [
+            "Back up 3 times a day, on 2 computers, for 1 hour.",
+            "Keep 3 copies of important data, on 2 different kinds of storage, with 1 copy off-site.",
+            "Keep 3 passwords, 2 hard drives and 1 USB stick.",
+            "Back up every 3 weeks, keep it 2 months, delete 1 copy."
+          ],
+          "answer": 1,
+          "explanation": "Each number guards against a different failure: a corrupt copy, a dead device, and a fire, flood or theft that takes the whole building."
+        },
+        {
+          "q": "A full backup is done on Sunday. Incremental backups run Monday to Friday. To restore Friday's data, what do you need?",
+          "options": [
+            "Just Friday's incremental backup.",
+            "Sunday's full backup plus every incremental from Monday to Friday, in order.",
+            "Just Sunday's full backup.",
+            "Only the differential backup."
+          ],
+          "answer": 1,
+          "explanation": "An incremental only holds what changed since the previous backup, so the whole chain is needed. If one link is corrupt, everything after it is lost, that is the trade-off for small, fast backups."
+        },
+        {
+          "q": "Why should a support team regularly test restoring from a backup, even when backups report 'successful'?",
+          "options": [
+            "Because it uses up spare time.",
+            "Because a backup can report success and still be corrupt or incomplete, only a test restore proves the data can actually come back.",
+            "Because testing deletes the original data.",
+            "Because users enjoy watching restores."
+          ],
+          "answer": 1,
+          "explanation": "An untested backup is not a backup, it is a wish. A test restore checks the file opens, the RTO is realistic, and the team knows the steps before a real emergency."
+        }
+      ]
+    },
+    {
+      "id": "interview-prep",
+      "title": "Interview Prep",
+      "icon": "💬",
+      "short": "Common IT support interview questions, with short model answers.",
+      "summary": "Ten common IT support interview questions, with short model answers and a note on what to talk about for each one. Use them to practise out loud. The answers are built from the same notes as the rest of this guide, plus general support work. Never invent jobs or experience you do not have: talk about what you have actually learned and done.",
+      "kind": "interview",
+      "topics": [],
+      "terms": [],
+      "onTheJob": [],
+      "quiz": [],
+      "interviewQuestions": [
+        {
+          "q": "Tell me about yourself.",
+          "answer": "Keep it short and work-focused: who you are, what you have been learning, and why IT support fits you. Example flow: 'I have been training in IT support. I have learned computer hardware, networking, operating systems and system administration. I enjoy solving problems and helping people, and I want to start my career on a support team.' Do not invent jobs or experience you do not have.",
+          "talkAbout": [
+            "Your IT support training",
+            "What you enjoy about helping people with technology",
+            "Why you want this role"
+          ]
+        },
+        {
+          "q": "What does an IT support representative do day to day?",
+          "answer": "Explain it in plain words: you are the first person users call when technology stops working. You listen to the problem, ask questions, find the cause, fix it or pass it to the right team, and write down what you did. You also set up accounts and computers, reset passwords, and help users understand how to use their tools.",
+          "talkAbout": [
+            "Tickets: logging, tracking and closing them",
+            "Helping users by phone, email, chat or in person",
+            "Setting up accounts, passwords and equipment"
+          ]
+        },
+        {
+          "q": "A user says the internet is not working. How do you troubleshoot it?",
+          "answer": "Walk through the layers, simple first: 'I would check the cable or Wi-Fi, then check if the computer has an IP address, then ping a known site like google.com. If ping works, the connection is fine and the problem may be the browser. If ping fails, I would check the gateway and DNS, and use traceroute to see where the connection stops. I would write down each step so the next person can follow it.'",
+          "talkAbout": [
+            "Start simple: cables, Wi-Fi, restart",
+            "Ping, traceroute, nslookup",
+            "Documenting each step"
+          ]
+        },
+        {
+          "q": "What is the difference between TCP and UDP?",
+          "answer": "'TCP is reliable: it sets up a connection with a three-way handshake, checks that data arrives, and resends what is lost. UDP is faster but does not check, so it is used for things like video streaming where a small loss does not matter.'",
+          "talkAbout": [
+            "Three-way handshake: SYN, SYN-ACK, ACK",
+            "TCP for web and email, UDP for streaming",
+            "Ports: HTTP 80, HTTPS 443, DNS 53"
+          ]
+        },
+        {
+          "q": "How do you explain a technical problem to someone who is not technical?",
+          "answer": "'I use simple words and everyday examples. For example, I explain a router like a post office and a switch like a mailroom. I avoid jargon, check that the person understands, and give them clear next steps. The goal is for them to feel helped, not confused.'",
+          "talkAbout": [
+            "Plain English, no jargon",
+            "Everyday examples",
+            "Checking understanding and being patient"
+          ]
+        },
+        {
+          "q": "A user is upset and frustrated. How do you handle it?",
+          "answer": "'First I listen and show I understand: their work is blocked and that is stressful. I stay calm, I do not take it personally, and I explain what I am doing to fix it and how long it may take. If I cannot fix it right away, I tell them what happens next and when I will update them.'",
+          "talkAbout": [
+            "Listening and showing empathy",
+            "Staying calm and professional",
+            "Clear updates and next steps"
+          ]
+        },
+        {
+          "q": "What is DNS, and what do you do when a website will not load?",
+          "answer": "'DNS is the internet's phone book: it turns a website name into an IP address. If a site will not load, I check whether other sites work. If they do, I use nslookup to see if the name resolves. If DNS is the problem, I check the DNS settings and try a known public DNS server to test.'",
+          "talkAbout": [
+            "DNS records: A, AAAA, CNAME, MX",
+            "nslookup and ping",
+            "Checking the hosts file"
+          ]
+        },
+        {
+          "q": "What is the difference between RAM and a hard drive?",
+          "answer": "'RAM is short-term memory: fast, but it clears when the computer turns off. The hard drive is long-term storage where files live. A slow computer is often short on RAM or nearly out of disk space, so I check both.'",
+          "talkAbout": [
+            "HDD vs SSD",
+            "Checking Task Manager or top for memory use",
+            "A slow machine usually means a resource is short"
+          ]
+        },
+        {
+          "q": "How do you handle a problem you do not know how to fix?",
+          "answer": "'I do not guess. I try the simple checks first, I search the knowledge base and logs, and I ask a senior colleague or pass the ticket to the right team with clear notes about what I already tried. Then I follow up so the user is not left waiting.'",
+          "talkAbout": [
+            "Reproducing the problem and checking logs",
+            "Using the knowledge base",
+            "Escalating with clear notes, not guessing"
+          ]
+        },
+        {
+          "q": "Why should we hire you for this role?",
+          "answer": "Be honest and specific: 'I have trained in IT support, covering hardware, networking, operating systems and system administration. I am a fast learner, I stay calm under pressure, and I genuinely enjoy helping people. I am ready to start, learn your systems, and grow on the team.'",
+          "talkAbout": [
+            "Your training and what you can already do",
+            "Customer service attitude",
+            "Willingness to learn and grow"
+          ]
+        }
+      ]
+    }
+  ]
+}
